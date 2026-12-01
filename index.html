@@ -1081,7 +1081,7 @@ img.crest.tcrest{object-fit:contain;background:#fff;border-radius:50%}
 .gkgoals .rgoal div small{font-size:11.5px}
 .gkgoals .rmiss{max-width:260px;gap:4px;margin-top:6px}
 .gkgoals .rmiss div{font-size:12px;padding:3px}
-@media print{.gkgoals .ggrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.gkgoals .rgoal,.gkgoals .rmiss{max-width:52mm}.gkgoals .rgoal div{font-size:11px}.gkgoals .rgoal div small{font-size:9px}}
+@media print{.gkgoals .ggrid{grid-template-columns:repeat(4,minmax(0,1fr))}.gkgoals .rgoal,.gkgoals .rmiss{max-width:52mm}.gkgoals .rgoal div{font-size:11px}.gkgoals .rgoal div small{font-size:9px}}
 
 /* assistència: estats nous i menú per triar l'estat */
 .at.sM,.agrid td.c.sM,.aleg i.sM,.acount .sM,.apick .sM{background:#7B4BB7;color:#fff}
@@ -1801,9 +1801,6 @@ body.bigbtn .gpg{grid-template-rows:48px 100px repeat(3,minmax(100px,1fr)) 8px}
 
 /* el logotip nou (pilota amb el pols): imatges, amb l'alçada de l'antic */
 img.hpmark{display:block;width:auto;height:2em;object-fit:contain} .rephead .rlogo img{width:auto;height:32px} #print .plogo img{width:auto;height:26px}
-
-/* PDF: la porteria conjunta i per porter ocupa tota l'amplada (abans, en mitja pàgina, cada porteria feia 79 px i els números s'encavalcaven) */
-#print .pg4 > .gkgoals{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -2041,7 +2038,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     try { localStorage.setItem("peli-directe:prova", "1"); localStorage.removeItem("peli-directe:prova"); return true; }
     catch (e) { return false; }
   })();
-  var VNUM = "20261129", VERSIO = VNUM, BUILD = 1;   // VNUM: data de publicació (AAAAMMDD). BUILD: només puja si el mateix dia es publica més d'una vegada.
+  var VNUM = "20261126", VERSIO = VNUM, BUILD = 2;   // VNUM: data de publicació (AAAAMMDD). BUILD: només puja si el mateix dia es publica més d'una vegada.
   // MILLORES I ERRORS: on arriben les respostes. FB_WA = número de WhatsApp (amb prefix, p. ex. "34600000000"),
   // FB_MAIL = adreça de correu, FB_FORM = { url: ".../formResponse", fields: { who: "entry.1", imp: ..., err, miss, live, pay, dev } }
   // per enviar-les directament a un formulari de Google (totes queden en un full de càlcul). Si estan buits, es comparteixen o es copien.
