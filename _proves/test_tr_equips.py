@@ -2,7 +2,7 @@
 import os
 DIR = os.path.dirname(os.path.abspath(__file__))
 HP_URL = os.environ.get("HP_URL", "http://127.0.0.1:8765/index.html")   # l'app, servida per web com a GitHub Pages
-import asyncio, json, sys
+import asyncio, json, re, sys
 from playwright.async_api import async_playwright
 FITX = sys.argv[1] if len(sys.argv) > 1 else os.path.join(DIR, "..", "index.html")
 ROSTER = [{"d": d, "n": "J" + str(d), "gk": d in (1, 12)} for d in (1, 2, 3, 4, 5, 6, 7, 8, 9, 12)]
@@ -32,9 +32,16 @@ async def main():
             print("%s %-8s %s" % ("✓" if ok else "✗", tab, r))
         await pg.evaluate("() => { window.print = () => {}; const x = document.querySelector('#rep [data-act=print], #rep [data-act=pdf], [data-act=rprint]'); if (x) x.click(); }"); await pg.wait_for_timeout(1200)
         await pg.emulate_media(media="print")
-        pags = await pg.evaluate("() => [...document.querySelectorAll('#print section.pp')].map(x => ((x.querySelector('.ptitle') || {}).textContent || '').split(':')[0])")
-        ok = pags == ["Resum", "Equip A · Jugadors i porters", "Equip A · Mapes", "Equip B · Jugadors i porters", "Equip B · Mapes"]; mal += 0 if ok else 1
-        print("%s PDF      %s" % ("✓" if ok else "✗", pags))
+        tits = await pg.evaluate("() => [...document.querySelectorAll('#print section.pp')].map(x => ((x.querySelector('.ptitle') || {}).textContent || ''))")
+        # des del 7/12/2026, una secció que no cap en una pàgina es parteix en pàgines numerades «(1/2)», «(2/2)», totes amb la capçalera i el logo
+        # (passa segons les lletres i l'aparell): les pàgines d'una mateixa secció compten com una sola
+        pags, numerades = [], True
+        for t in tits:
+            b0 = t.split(':')[0]
+            if pags and pags[-1] == b0: numerades = numerades and bool(re.search(r"\(\d+/\d+\)$", t)); continue
+            pags.append(b0)
+        ok = pags == ["Resum", "Equip A · Jugadors i porters", "Equip A · Mapes", "Equip B · Jugadors i porters", "Equip B · Mapes"] and numerades; mal += 0 if ok else 1
+        print("%s PDF      %s%s" % ("✓" if ok else "✗", pags, " · %d pàgines" % len(tits) if len(tits) != len(pags) else ""))
         if errs: mal += 1; print("   errors:", errs)
         await b.close()
         print("RESUM: %s" % ("tot correcte" if not mal else "%d problemes" % mal))
