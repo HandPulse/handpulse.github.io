@@ -26,6 +26,11 @@ F = [
   ("Pal (fora)", "N", [("P", "LL"), ("Z", "9C"), ("R", "P:L2:F")], {"com": ["resultat"], "rap": ["resultat"], "ess": ["resultat"]}, []),
   ("Llançament fora", "N", [("P", "LL"), ("Z", "9E"), ("R", "F:R3")], {"com": ["resultat"], "rap": ["resultat"], "ess": ["resultat"]}, []),
   ("Assistència + llançament i aturada", "N", [("P", "LLA"), ("Z", "6C"), ("R", "A:2")], {"com": ["resultat", "assist"], "rap": ["resultat", "assist"], "ess": ["resultat", "assist"]}, ["s"]),
+  # des del 7/12/2026: al nivell Complet, el gol de contraatac directe pregunta qui ha fet la passada (la del porter suma al seu balanç)
+  ("Contraatac directe i gol", "N", [("P", "CD"), ("Z", "6C"), ("R", "G:5")], {"com": ["resultat", "assist"], "rap": ["resultat"], "ess": ["resultat"]}, ["s"]),
+  # (a Essencial no es prova: en aquest cas toca el rival 11, que llavors ja té tres exclusions i està desqualificat)
+  ("Contraatac directe del rival i gol", "R", [("P", "CD"), ("Z", "6C"), ("R", "G:5")], {"com": ["resultat", "assist"], "rap": ["resultat"], "ess": None}, ["s"]),
+  ("Contraatac directe i aturada", "N", [("P", "CD"), ("Z", "6C"), ("R", "A:5")], {"com": ["resultat"], "rap": ["resultat"], "ess": ["resultat"]}, []),
 ]
 async def main():
     async with async_playwright() as p:

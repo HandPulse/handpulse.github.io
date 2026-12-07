@@ -19,7 +19,7 @@ CASOS = [("Llançament i gol", "N", 3, "LL", "9C", "G:5", [], {"a": "G", "z": "9
          ("Fora", "N", 3, "LL", "9E", "F:R3", [], {"a": "F", "fz": "R3"}),
          ("Blocat per un defensor", "N", 3, "LL", "9C", "B", ["opp"], {"a": "B", "od": "*"}),
          ("7 m del rival, aturada", "R", 6, "LL", "7M", "A:5", [], {"a": "A", "z": "7M", "g": 5, "pv": "*"}),
-         ("Contraatac directe", "N", 3, "CD", "6C", "G:9", [], {"a": "G", "ty": "CD", "g": 9}),
+         ("Contraatac directe", "N", 3, "CD", "6C", "G:9", ["assist"], {"a": "G", "ty": "CD", "g": 9, "s": "*"}),   # des del 7/12/2026: qui ha fet la passada
          ("Camp a camp", "N", 3, "CC", None, "G:5", [], {"a": "G", "ty": "CC", "g": 5}),
          ("Al porter: el rival li xuta i l'atura", "N", 1, "LL", "9C", "A:3", [], {"e": "R", "a": "A", "g": 3})]
 async def main():

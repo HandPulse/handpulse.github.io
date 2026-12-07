@@ -57,7 +57,7 @@ async def partit(p, nom, dev):
     await rival(7); await tap(PT("LL")); await tap('[data-act="zone"][data-v="9C"]'); await gres("B"); await tap('#on [data-act="opp"][data-v="6"]', "qui l'ha blocat")
     await tap(QUI(9)); await tap(PT("LL")); await tap('[data-act="zone"][data-v="7M"]'); await tap('#on [data-act="prov7"][data-v="5"]', "7 m provocat"); await gres("G:5")
     await rival(4); await tap(A("2M")); await tap('#on [data-act="opp"][data-v="2"]', "provocat")
-    await tap(QUI(7)); await tap('#que [data-act="ptype"][data-v="CD"]'); await tap('[data-act="zone"][data-v="6C"]'); await gres("G:9")
+    await tap(QUI(7)); await tap('#que [data-act="ptype"][data-v="CD"]'); await tap('[data-act="zone"][data-v="6C"]'); await gres("G:9"); await tap('#on [data-act="assist"][data-v="1"]', "passada del porter")   # des del 7/12/2026 (Complet)
     await tap(QUI(7)); await tap(PT("LLA")); await tap('[data-act="zone"][data-v="9C"]'); await gres("G:1"); await tap('[data-act="assist"][data-v="2"]', "assistència")
     await tap(QUI(1)); await tap('#que [data-act="ptype"][data-v="CC"]', "camp a camp del porter"); await gres("G:5")
     await tap(QUI(1)); await tap(PT("LL"), "llançament al porter"); await tap('#on [data-act="zone"][data-v="CC"]', "zona camp a camp"); await gres("G:5")
