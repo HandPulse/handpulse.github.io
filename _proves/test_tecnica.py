@@ -33,6 +33,8 @@ async def main():
                 fila = await pg.evaluate("() => { const f = document.querySelector('#que .gptec'); return f ? { n: f.querySelectorAll('button').length, sel: (f.querySelector('.sel') || {}).getAttribute ? f.querySelector('.sel').getAttribute('data-v') : null, dins: [...f.querySelectorAll('button')].every(x => x.getBoundingClientRect().right <= innerWidth + 0.5) } : null; }")
                 if tec: await pg.evaluate(VIS, "#que [data-act='tech'][data-v='%s']" % tec); await pg.wait_for_timeout(120)
                 await pg.evaluate(VIS, "#que [data-act='gres'][data-v='%s']" % res); await pg.wait_for_timeout(200)
+                # des del 8/12/2026, al nivell Complet, després d'una aturada es pregunta què passa amb la pilota
+                if await pg.evaluate("() => !!window.__peli.pending && window.__peli.step() === 'rebot'"): await pg.evaluate(VIS, "#on [data-act='rebot'][data-v='C']"); await pg.wait_for_timeout(150)
                 return fila, await pg.evaluate("() => { const l = window.__peli.m.acts; const a = l[l.length - 1]; return a ? [a.e, a.a, a.tc || null] : null; }")
             f1, a1 = await shot(False, "ROS", "G:5"); f2, a2 = await shot(False, None, "A:2"); f3, a3 = await shot(True, "VAS", "A:3")
             if det == "com":

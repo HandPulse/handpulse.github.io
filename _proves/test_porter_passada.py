@@ -1,5 +1,6 @@
-# El porter (des del 7/12/2026): la passada del contraatac directe (amb un sol toc) i el balanç del porter a tot arreu on surt
-# 1) Al nivell Complet, el gol de contraatac directe pregunta qui ha fet la passada; el botó «Passada del porter» la dona al porter.
+# El porter (des del 7/12/2026): la passada del contraatac (amb un sol toc) i el balanç del porter a tot arreu on surt
+# 1) Al nivell Complet, el gol de contraatac directe pregunta qui ha fet l'assistència (des del 8/12/2026, «Assistència del contraatac»,
+#    també a la 2a onada i al contragol); el botó «Passada del porter» la dona al porter.
 # 2) Balanç del porter = aturades − gols rebuts + el de jugador (la passada del contraatac, el camp a camp, els mals passes,
 #    el 2′ i la vermella hi compten). Surt a la taula dels porters, a la dels porters del rival, a les xifres clau del porter i a la fitxa.
 import os
@@ -64,10 +65,10 @@ async def main():
             await tap("#que [data-act='gres'][data-v='G:5']")
             s0 = await st()
             v = await pg.evaluate("() => { const h = document.querySelector('#on h2.step'), b = [...document.querySelectorAll(\"#on [data-act='assist']\")].filter(x => x.getBoundingClientRect().width); return { t: h ? h.textContent : '', b: b.map(x => [x.getAttribute('data-v'), x.textContent.trim(), x.classList.contains('strong')]), hint: (document.querySelector('#on .hint') || {}).textContent || '' }; }")
-            ok(s0 == "assist" and "Passada del contraatac" in v["t"], "gol de contraatac directe (Complet): pregunta «Passada del contraatac» (%s · %s)" % (s0, v["t"].strip()[:40]))
+            ok(s0 == "assist" and "Assistència del contraatac" in v["t"], "gol de contraatac directe (Complet): pregunta «Assistència del contraatac» (%s · %s)" % (s0, v["t"].strip()[:40]))
             gkb = [x for x in v["b"] if x[0] == "1"]
             ok(bool(gkb) and "Passada del porter" in gkb[0][1] and gkb[0][2] and v["b"][0][0] == "1", "el primer botó és «Passada del porter · 1 J1» (%s)" % (gkb[0][1] if gkb else v["b"][:2]))
-            ok(any(x[0] == "" and "Sense passada" in x[1] for x in v["b"]) and "porter" in v["hint"], "hi ha «Sense passada» i l'explicació (%s)" % v["hint"][:60])
+            ok(any(x[0] == "" and "Sense assistència" in x[1] for x in v["b"]) and "porter" in v["hint"], "hi ha «Sense assistència» i l'explicació (%s)" % v["hint"][:60])
             await tap("#on [data-act='assist'][data-v='1']"); await pg.wait_for_timeout(100)
             a = await pg.evaluate("() => window.__peli.m.acts.slice(-1)[0] || {}")
             ok(a.get("a") == "G" and a.get("ty") == "CD" and a.get("s") == 1 and a.get("d") == 5, "desat: gol de contraatac del 5 amb la passada del porter 1 (a=%s ty=%s s=%s)" % (a.get("a"), a.get("ty"), a.get("s")))
@@ -102,12 +103,12 @@ async def main():
                 kp = await pg.evaluate("() => [...document.querySelectorAll('#rep .kpis .kpi')].map(k => [k.querySelector('span').textContent, k.querySelector('b').textContent])")
                 ok(["balanç", "+53"] in [[x[0], x[1]] for x in kp], "xifres clau del porter 12: balanç +53 (%s)" % [x for x in kp if x[0] == "balanç"])
                 nota = await pg.evaluate("() => [...document.querySelectorAll('#rep .gkcmp .note')].map(x => x.textContent).join(' ')")
-                ok("contraatac directe" in nota and "mals passes" in nota and "vermelles" in nota, "la nota explica què compta al balanç del porter")
+                ok("contraatac que acaba en gol" in nota and "mals passes" in nota and "vermelles" in nota, "la nota explica què compta al balanç del porter")
                 # la fitxa del porter
                 await pg.evaluate("() => { const s = document.getElementById('repjug'); s.value = '12'; s.dispatchEvent(new Event('change', { bubbles: true })); }"); await pg.wait_for_timeout(600)
                 fx = await pg.evaluate("() => { const c = [...document.querySelectorAll('#rep .repcard')]; const kp = (h) => { const x = c.find(e => (e.querySelector('h3') || {}).textContent && e.querySelector('h3').textContent.indexOf(h) === 0); return x ? [...x.querySelectorAll('.pkpis > div')].map(d => [d.querySelector('span').textContent, d.querySelector('b').textContent]) : []; }; return { top: kp('12 '), gk: kp('Com a porter'), nota: ((c.find(e => (e.querySelector('h3') || {}).textContent === 'Com a porter') || {}).textContent || '') }; }")
                 ok(["Balanç", "+53"] in fx["top"], "fitxa del 12: el balanç és el del porter, +53 (%s)" % [x for x in fx["top"] if x[0] == "Balanç"])
-                ok(["Llançaments rebuts", "57"] in fx["gk"] and "contraatac directe" in fx["nota"], "fitxa del 12, «Com a porter»: 57 llançaments rebuts i l'explicació del balanç (%s)" % fx["gk"])
+                ok(["Llançaments rebuts", "57"] in fx["gk"] and "contraatac que acaba en gol" in fx["nota"], "fitxa del 12, «Com a porter»: 57 llançaments rebuts i l'explicació del balanç (%s)" % fx["gk"])
             else:
                 hd = t.get("Goalkeepers|cap", [])
                 ok("Shots faced" in hd and "Ast" in hd and "Pres." not in hd, "en anglès, la taula dels porters diu «Shots faced» i «Ast» (no «Pres.») (%s)" % hd)

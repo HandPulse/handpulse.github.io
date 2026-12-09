@@ -12,16 +12,16 @@ FIRST = "() => { const pn = document.querySelector('.panel.now'); const b = pn &
 # (nom, equip, dorsal, botó de la fase 2, zona, toc a la porteria, preguntes esperades després, camps esperats)
 CASOS = [("Llançament i gol", "N", 3, "LL", "9C", "G:5", [], {"a": "G", "z": "9C", "g": 5, "as": None}),
          ("Assistència + llançament i gol", "N", 3, "LLA", "9C", "G:1", ["assist"], {"a": "G", "g": 1, "s": "*"}),
-         ("Assistència + llançament i aturada", "N", 3, "LLA", "6C", "A:2", ["assist"], {"a": "A", "g": 2, "s": "*"}),
+         ("Assistència + llançament i aturada", "N", 3, "LLA", "6C", "A:2", ["assist", "rebot"], {"a": "A", "g": 2, "s": "*", "rbe": "*"}),   # des del 8/12/2026: després de l'aturada, el rebot
          ("Assistència + llançament i fora", "N", 3, "LLA", "9E", "F:T", ["assist"], {"a": "F", "fz": "T", "s": "*"}),
          ("Pal amb rebot", "N", 3, "LL", "9C", "P:TL:R", ["rebot"], {"a": "P", "pz": "TL", "po": "rebot", "rbe": "*"}),
          ("Pal amb fora", "N", 3, "LL", "9C", "P:L2:F", [], {"a": "P", "pz": "L2", "po": "fora", "rbe": None}),
          ("Fora", "N", 3, "LL", "9E", "F:R3", [], {"a": "F", "fz": "R3"}),
          ("Blocat per un defensor", "N", 3, "LL", "9C", "B", ["opp"], {"a": "B", "od": "*"}),
-         ("7 m del rival, aturada", "R", 6, "LL", "7M", "A:5", [], {"a": "A", "z": "7M", "g": 5, "pv": "*"}),
+         ("7 m del rival, aturada", "R", 6, "LL", "7M", "A:5", ["rebot"], {"a": "A", "z": "7M", "g": 5, "pv": "*", "rbe": "*"}),
          ("Contraatac directe", "N", 3, "CD", "6C", "G:9", ["assist"], {"a": "G", "ty": "CD", "g": 9, "s": "*"}),   # des del 7/12/2026: qui ha fet la passada
          ("Camp a camp", "N", 3, "CC", None, "G:5", [], {"a": "G", "ty": "CC", "g": 5}),
-         ("Al porter: el rival li xuta i l'atura", "N", 1, "LL", "9C", "A:3", [], {"e": "R", "a": "A", "g": 3})]
+         ("Al porter: el rival li xuta i l'atura", "N", 1, "LL", "9C", "A:3", ["rebot"], {"e": "R", "a": "A", "g": 3, "rbe": "*"})]
 async def main():
     async with async_playwright() as p:
         mal = 0

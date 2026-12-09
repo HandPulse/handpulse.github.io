@@ -22,15 +22,21 @@ F = [
   ("Assistència + llançament i gol", "N", [("P", "LLA"), ("Z", "6C"), ("R", "G:5")], {"com": ["resultat", "assist"], "rap": ["resultat", "assist"], "ess": ["resultat", "assist"]}, ["s"]),
   ("Pèrdua del rival (mal passe)", "R", [("A", "PER"), ("T", "MP")], {"com": ["opp"], "rap": [], "ess": []}, ["od"]),
   ("2 minuts al rival", "R", [("A", "2M")], {"com": ["opp"], "rap": ["opp"], "ess": ["opp"]}, ["od"]),
-  ("7 m del rival", "R", [("P", "LL"), ("Z", "7M"), ("R", "A:5")], {"com": ["prov7", "resultat"], "rap": ["prov7", "resultat"], "ess": None}, ["pv"]),
+  ("7 m del rival", "R", [("P", "LL"), ("Z", "7M"), ("R", "A:5")], {"com": ["prov7", "resultat", "rebot"], "rap": ["prov7", "resultat"], "ess": None}, ["pv"]),
   ("Pal (fora)", "N", [("P", "LL"), ("Z", "9C"), ("R", "P:L2:F")], {"com": ["resultat"], "rap": ["resultat"], "ess": ["resultat"]}, []),
   ("Llançament fora", "N", [("P", "LL"), ("Z", "9E"), ("R", "F:R3")], {"com": ["resultat"], "rap": ["resultat"], "ess": ["resultat"]}, []),
-  ("Assistència + llançament i aturada", "N", [("P", "LLA"), ("Z", "6C"), ("R", "A:2")], {"com": ["resultat", "assist"], "rap": ["resultat", "assist"], "ess": ["resultat", "assist"]}, ["s"]),
+  ("Assistència + llançament i aturada", "N", [("P", "LLA"), ("Z", "6C"), ("R", "A:2")], {"com": ["resultat", "assist", "rebot"], "rap": ["resultat", "assist"], "ess": ["resultat", "assist"]}, ["s"]),
   # des del 7/12/2026: al nivell Complet, el gol de contraatac directe pregunta qui ha fet la passada (la del porter suma al seu balanç)
   ("Contraatac directe i gol", "N", [("P", "CD"), ("Z", "6C"), ("R", "G:5")], {"com": ["resultat", "assist"], "rap": ["resultat"], "ess": ["resultat"]}, ["s"]),
   # (a Essencial no es prova: en aquest cas toca el rival 11, que llavors ja té tres exclusions i està desqualificat)
   ("Contraatac directe del rival i gol", "R", [("P", "CD"), ("Z", "6C"), ("R", "G:5")], {"com": ["resultat", "assist"], "rap": ["resultat"], "ess": None}, ["s"]),
-  ("Contraatac directe i aturada", "N", [("P", "CD"), ("Z", "6C"), ("R", "A:5")], {"com": ["resultat"], "rap": ["resultat"], "ess": ["resultat"]}, []),
+  # des del 8/12/2026: al nivell Complet, després d'una aturada, què passa amb la pilota (controlada pel porter, fora o rebot)
+  ("Contraatac directe i aturada", "N", [("P", "CD"), ("Z", "6C"), ("R", "A:5")], {"com": ["resultat", "rebot"], "rap": ["resultat"], "ess": ["resultat"]}, ["rbx"]),
+  ("Llançament i aturada", "N", [("P", "LL"), ("Z", "9C"), ("R", "A:5")], {"com": ["resultat", "rebot"], "rap": ["resultat"], "ess": ["resultat"]}, ["rbx"]),
+  # des del 8/12/2026: l'assistència de tots els contraatacs (també la 2a onada i el contragol)
+  ("2a onada i gol", "N", [("P", "C2"), ("Z", "6C"), ("R", "G:5")], {"com": ["resultat", "assist"], "rap": ["resultat"], "ess": ["resultat"]}, ["s"]),
+  ("Contragol i gol", "N", [("P", "CG"), ("Z", "6C"), ("R", "G:5")], {"com": ["resultat", "assist"], "rap": ["resultat"], "ess": ["resultat"]}, ["s"]),
+  ("Contragol del rival i gol", "R", [("P", "CG"), ("Z", "6C"), ("R", "G:5")], {"com": ["resultat", "assist"], "rap": ["resultat"], "ess": None}, ["s"]),
 ]
 async def main():
     async with async_playwright() as p:

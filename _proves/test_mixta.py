@@ -41,6 +41,8 @@ async def main():
             await pg.evaluate(VIS, "#que [data-act='ptype'][data-v='LL']"); await pg.evaluate(VIS, "[data-act='zone'][data-v='9C']"); await pg.evaluate(VIS, "#que [data-act='gres'][data-v='G:5']"); await pg.wait_for_timeout(250)
             a1 = await pg.evaluate("() => { const a = window.__peli.m.acts.slice(-1)[0]; return a ? [a.e, a.d, a.mkN || null, a.mk || null] : null; }")
             await pg.evaluate(VIS, "#qui [data-act='player'][data-v='3']"); await pg.evaluate(VIS, "#que [data-act='ptype'][data-v='LL']"); await pg.evaluate(VIS, "[data-act='zone'][data-v='9C']"); await pg.evaluate(VIS, "#que [data-act='gres'][data-v='A:2']"); await pg.wait_for_timeout(250)
+            # des del 8/12/2026, al nivell Complet, després d'una aturada es pregunta què passa amb la pilota
+            if await pg.evaluate("() => !!window.__peli.pending && window.__peli.step() === 'rebot'"): await pg.evaluate(VIS, "#on [data-act='rebot'][data-v='C']"); await pg.wait_for_timeout(150)
             a2 = await pg.evaluate("() => { const a = window.__peli.m.acts.slice(-1)[0]; return a ? [a.e, a.d, a.mkN || null, a.mk || null] : null; }")
             ok(a1 == ["R", 9, [9], [3, 5]] and a2 == ["N", 3, [9], [3, 5]], "les accions queden marcades: rival 9 %s · nostre 3 %s" % (a1, a2))
             await pg.evaluate(OBRE); await pg.wait_for_timeout(200); await pg.evaluate(VIS, "[data-act='dfset'][data-v='N:6:0']"); await pg.wait_for_timeout(200)

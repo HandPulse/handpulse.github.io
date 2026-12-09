@@ -35,8 +35,11 @@ async def main():
         await pg.wait_for_timeout(100); await pg.evaluate(VIS, ".panel.now [data-act='back']"); await pg.wait_for_timeout(150); eb = await pg.evaluate(EST)
         ok(eb["st"] == "zona", "«Enrere» torna a la fase anterior (%s)" % eb["st"])
         await pg.evaluate(VIS, "[data-act='zone'][data-v='9C']"); await pg.evaluate(VIS, "#que [data-act='gres'][data-v='A:5']"); await pg.wait_for_timeout(250)
-        e2 = await pg.evaluate("() => [window.__peli.m.acts.map(a => [a.e, a.d, a.a, a.z, a.g]), document.body.classList.contains('locked')]")
-        ok(e2[0] == [["R", 6, "A", "9C", 5]] and not e2[1], "en tocar l'aturada a la porteria, es desa bé i es desbloqueja: %s" % e2[0])
+        # des del 8/12/2026, al nivell Complet, després de l'aturada es pregunta què passa amb la pilota
+        sr = await pg.evaluate("() => [window.__peli.step(), document.body.classList.contains('locked')]")
+        await pg.evaluate(VIS, "#on [data-act='rebot'][data-v='C']"); await pg.wait_for_timeout(200)
+        e2 = await pg.evaluate("() => [window.__peli.m.acts.map(a => [a.e, a.d, a.a, a.z, a.g, a.rbx]), document.body.classList.contains('locked')]")
+        ok(sr == ["rebot", True] and e2[0] == [["R", 6, "A", "9C", 5, "C"]] and not e2[1], "en tocar l'aturada, pregunta què passa amb la pilota; «Controlada pel porter» la desa bé i desbloqueja: %s · %s" % (sr, e2[0]))
         print("2) gol del rival de 7 m:")
         await pg.evaluate(VIS, "[data-act='rplayer'][data-v='6']"); await pg.evaluate(VIS, "#que [data-act='ptype'][data-v='LL']"); await pg.wait_for_timeout(150)
         await pg.evaluate(VIS, "[data-act='zone'][data-v='7M']"); await pg.wait_for_timeout(150)
