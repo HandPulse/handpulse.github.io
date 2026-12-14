@@ -19,8 +19,9 @@ _proves/                    proves automàtiques (GitHub les passa soles; no sur
 3. Settings > Pages > Branch: main i carpeta / (root) > Save.
 4. En un o dos minuts tindràs l'adreça: https://NOM-USUARI.github.io/handpulse
 Per actualitzar-la: substitueix index.html (i sw.js quan canviï).
-Cada aparell ho detecta sol: en obrir l'app s'actualitza directament si no hi ha cap partit en marxa,
-i si l'app ja estava oberta mostra a l'inici «Hi ha una versió nova» amb el botó Actualitza.
+Cada aparell ho detecta sol: en obrir l'app s'actualitza directament si no hi ha cap partit començat
+i sense acabar (tampoc al descans, encara que el rellotge estigui aturat). Si n'hi ha, o si l'app ja
+estava oberta, mostra a l'inici «Hi ha una versió nova» amb el botó Actualitza.
 
 
 2. INSTAL·LAR-LA A CADA APARELL
@@ -53,6 +54,14 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
 - Si el navegador no pot desar, la barra de dalt ho avisa en vermell:
   desa una còpia de seguretat de seguida.
 - La finestra de còpia de seguretat mostra quant ocupen les dades.
+- Si l'app s'obre en dues finestres o pestanyes alhora al mateix aparell, la que no s'ha fet
+  servir l'última s'atura («Aquesta finestra s'ha aturat») i ja no desa res, perquè no
+  s'esborri el que s'ha apuntat a l'altra. El botó «Torna a carregar» la posa al dia.
+- En recuperar una còpia o desar un partit compartit, el mateix partit s'actualitza i no es
+  duplica. Cada partit nou porta un identificador propi: dos partits el mateix dia contra el
+  mateix rival es conserven tots dos.
+- Compartir un partit (per WhatsApp, correu...): el fitxer porta aquell partit, el nom i la
+  categoria de l'equip i només els jugadors i el cos tècnic que hi surten.
 
 
 5. SI ALGUNA COSA FALLA
@@ -63,19 +72,22 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
 6. INFORMES AUTOMÀTICS
 Mentre duren les proves, l'app envia uns informes a un full de càlcul que només veu
 l'equip de HandPulse. Serveixen per arreglar errors i saber què cal millorar.
-Cada entrenador els pot desactivar quan vulgui a Inici > Privacitat i diagnòstics,
+La primera vegada que s'obre l'app, pregunta si es volen enviar (Sí o No). Mentre no es tria,
+no s'envia ni es guarda cap informe. Qui ja la feia servir no veu la pregunta i els manté com els tenia.
+Cada entrenador els pot canviar quan vulgui a Inici > Privacitat i diagnòstics,
 amb dos interruptors:
 - Informes d'errors: quan alguna cosa falla, quan l'app es bloqueja més de 8 segons
   o quan la sessió anterior es va tallar amb la pantalla oberta. Porten la pantalla
   on ha passat, el codi del partit (per exemple, P01) i els últims botons tocats,
   amb dorsals i sense noms.
-- Estadístiques d'ús: l'alta de l'aparell la primera vegada; un cop al dia, el nom de
+- Estadístiques d'ús: l'alta de l'aparell, un sol cop; un cop al dia, el nom de
   l'equip, la categoria i quants jugadors, partits i entrenaments hi ha; un cop per
   setmana, quins botons i seccions es fan servir; i en acabar cada partit, la valoració
   d'un sol toc (Bé, Regular o Malament, amb comentari opcional), una pregunta de millora
   que va canviant i detalls concrets (segons per acció, desfets i correccions).
-  L'app demana la valoració en acabar el partit (si es tanca abans, la demana en tornar-la
-  a obrir). Amb aquest interruptor desactivat, no la demana.
+  En acabar el partit, primer surten «Desa la còpia» i «Obre l'informe»; la valoració va a
+  sota i és opcional («Ara no» tanca la pantalla i no torna a sortir). Amb aquest interruptor
+  desactivat, o si encara no s'ha triat, no surt.
 Cada informe porta la versió, el nom de l'equip i la categoria, el sistema i el navegador
 de l'aparell i un número d'aparell triat a l'atzar, que no diu qui és. Mai s'hi envien
 els noms dels jugadors, les fotos, les accions dels partits ni els informes.
@@ -92,9 +104,9 @@ Ja està activat: els formularis són al compte handpulse.app@gmail.com.
 
 7. QUI LA FA SERVIR
 - L'accés és lliure: no cal cap codi ni cap registre.
-- Cada aparell envia sol un avís d'alta la primera vegada i una fila d'ús al dia
-  (equip, plantilla, partits, entrenaments i si està instal·lada), sense noms de jugadors,
-  si no s'han desactivat les estadístiques d'ús (punt 6).
+- Cada aparell envia un avís d'alta un sol cop i una fila d'ús al dia (equip, plantilla,
+  partits, entrenaments i si està instal·lada), sense noms de jugadors, si s'ha dit que sí
+  als informes i no s'han desactivat les estadístiques d'ús (punt 6).
 
 
 PER A QUI LA MANTINGUI
@@ -104,6 +116,13 @@ PER A QUI LA MANTINGUI
 - Constants al principi del codi: FB_FORM i AUTO_FORM (on arriben les opinions i els informes).
 - Normalment només cal pujar index.html. Si canvien les icones o el manifest, puja'ls també
   i canvia CACHE a sw.js.
+- La classificació, el calendari i la plantilla de la federació els llegeix el programa «lliga» de
+  Google (handpulse_lliga_google.gs, al compte handpulse.app@gmail.com). Si la federació no respon als
+  servidors de Google, el programa es posa en mode d'espera: envia un sol correu, no hi torna a provar
+  cada hora (només una prova curta cada matí) i torna sol quan la federació respon, amb un altre correu.
+  Mentrestant l'app diu a l'instant «La federació no respon ara mateix» amb el dia de les últimes dades
+  que fa servir, i durant 30 minuts no hi torna a preguntar. Entrar les dades a mà funciona igual.
+  Si es canvia el programa: Implementa > Gestiona les implementacions > editar > Versió: nova versió.
 
 
 4. PROVES AUTOMÀTIQUES
