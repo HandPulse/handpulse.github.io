@@ -1,4 +1,4 @@
-HANDPULSE - VERSIÓ 20261107
+HANDPULSE - VERSIÓ 20261214
 
 Estadística d'handbol en directe per a entrenadors: partits, entrenaments,
 assistència, fitxa del rival i dades de la lliga. Funciona sense connexió i
@@ -57,22 +57,30 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
 
 5. SI ALGUNA COSA FALLA
 - Si una part de la pantalla falla, la resta continua funcionant i les dades es mantenen.
-- L'error s'envia sol (punt 6). També es pot explicar a Millores i errors.
+- L'error s'envia sol, si no s'ha desactivat (punt 6). També es pot explicar a Millores i errors.
 
 
-6. INFORMES AUTOMÀTICS (sense que l'entrenador hi faci res)
-Què s'envia, sense noms de jugadors ni dades dels partits:
-- Errors de pantalla, amb on han passat i els darrers passos.
-- Penjades: si l'app es bloqueja més de 8 segons, o si la sessió anterior es va
-  tallar amb la pantalla oberta.
-- En acabar cada partit: la valoració, obligatòria i d'un sol toc (Bé, Regular o Malament,
-  amb comentari opcional), una pregunta de millora que va canviant, i detalls concrets
-  (segons per acció, desfets i correccions). Si l'app es tanca abans de valorar,
-  la demana en tornar-la a obrir.
-- Quins apartats es fan servir més.
-Cada informe porta la versió, l'aparell, l'equip i un identificador anònim de l'aparell.
+6. INFORMES AUTOMÀTICS
+Mentre duren les proves, l'app envia uns informes a un full de càlcul que només veu
+l'equip de HandPulse. Serveixen per arreglar errors i saber què cal millorar.
+Cada entrenador els pot desactivar quan vulgui a Inici > Privacitat i diagnòstics,
+amb dos interruptors:
+- Informes d'errors: quan alguna cosa falla, quan l'app es bloqueja més de 8 segons
+  o quan la sessió anterior es va tallar amb la pantalla oberta. Porten la pantalla
+  on ha passat, el codi del partit (per exemple, P01) i els últims botons tocats,
+  amb dorsals i sense noms.
+- Estadístiques d'ús: l'alta de l'aparell la primera vegada; un cop al dia, el nom de
+  l'equip, la categoria i quants jugadors, partits i entrenaments hi ha; un cop per
+  setmana, quins botons i seccions es fan servir; i en acabar cada partit, la valoració
+  d'un sol toc (Bé, Regular o Malament, amb comentari opcional), una pregunta de millora
+  que va canviant i detalls concrets (segons per acció, desfets i correccions).
+  L'app demana la valoració en acabar el partit (si es tanca abans, la demana en tornar-la
+  a obrir). Amb aquest interruptor desactivat, no la demana.
+Cada informe porta la versió, el nom de l'equip i la categoria, el sistema i el navegador
+de l'aparell i un número d'aparell triat a l'atzar, que no diu qui és. Mai s'hi envien
+els noms dels jugadors, les fotos, les accions dels partits ni els informes.
 Sense connexió, s'esperen a l'aparell i s'envien quan torna la connexió.
-El mateix error només s'envia un cop per hora.
+El mateix error només s'envia un cop per hora. Els informes s'esborren al cap de 6 mesos.
 Com activar-ho (una sola vegada):
 - Executa el programa handpulse_formularis_google.gs (instruccions a dins).
   Si vols els avisos en una altra adreça, escriu-la a CORREU, al principi del programa.
@@ -80,14 +88,13 @@ Com activar-ho (una sola vegada):
 - Arriba un correu per a cada error, penjada, valoració «Malament» i opinió escrita.
 - Envia la línia que surt al registre a qui et manté l'app, per posar-la a index.html.
 Ja està activat: els formularis són al compte handpulse.app@gmail.com.
-És la versió gratuïta de proves: els informes no es poden desactivar. L'app ho explica
-a la pantalla de benvinguda i a les novetats.
 
 
 7. QUI LA FA SERVIR
 - L'accés és lliure: no cal cap codi ni cap registre.
 - Cada aparell envia sol un avís d'alta la primera vegada i una fila d'ús al dia
-  (equip, plantilla, partits, entrenaments i si està instal·lada), sense noms de jugadors.
+  (equip, plantilla, partits, entrenaments i si està instal·lada), sense noms de jugadors,
+  si no s'han desactivat les estadístiques d'ús (punt 6).
 
 
 PER A QUI LA MANTINGUI
