@@ -77,10 +77,10 @@ async def main():
             await pg.evaluate("() => { const b = document.querySelector(\"[data-act='brief']\"); if (b) b.click(); else { const m = document.querySelector(\"[data-act='menu']\"); if (m) m.click(); } }"); await pg.wait_for_timeout(300)
             await pg.evaluate("() => { if (!document.querySelector('.brief')) { const b = document.querySelector(\"[data-act='brief']\"); if (b) b.click(); } }"); await pg.wait_for_timeout(400)
             r = await pg.evaluate("""() => { const c = document.querySelector('.brief .bff'); if (!c) return null;
-              return { files: [...c.querySelectorAll('.fft tr')].slice(1).map(tr => [...tr.children].map(td => td.textContent.trim() + (td.className && td.className !== 'l' ? ':' + td.className : '')).join(' | ')),
+              return { files: [...c.querySelectorAll('.fft tr')].slice(1).map(tr => [...tr.children].map(td => { const sm = td.querySelector('small'); return (sm ? td.textContent.replace(sm.textContent, '').trim() + ' (' + sm.textContent + ')' : td.textContent.trim()) + (td.className && td.className !== 'l' ? ':' + td.className : ''); }).join(' | ')),
                 consells: [...c.querySelectorAll('.badv li')].map(x => x.textContent), ult: [...document.querySelectorAll('.brief p.l5')].map(q => q.querySelector('b').textContent + ' ' + [...q.querySelectorAll('.chip')].map(c => c.textContent).join(' · ')) }; }""")
             print("B) resum ràpid (%s):" % nom)
-            ok(r and r["files"] == ["Llançament | 40%:neg | 55%", "Pèrdues | 29%:neg | 8%", "Porteria | 33% | 33%", "Contraatac | 1:neg | 3"], "quatre factors: %s" % (r or {}).get("files"))
+            ok(r and r["files"] == ["Llançament | 40% (4 de 10):neg | 55% (6 de 11)", "Pèrdues | 29% (4 de 14):neg | 8% (1 de 12)", "Porteria | 33% (3 de 9) | 33% (2 de 6)", "Contraatac | 1:neg | 3"], "quatre factors: %s" % (r or {}).get("files"))
             ok(r and r["consells"] == ["Llançament: busqueu llançaments més clars.", "Pèrdues: cuideu la pilota (Mal passe).", "Contraatac: torneu ràpid a defensar."], "consells: %s" % (r or {}).get("consells"))
             ok(r and r["ult"] and r["ult"][0] == "Nosaltres: " + esp5, "últimes 5 possessions: %s" % ((r or {}).get("ult") or ["?"])[0])
             if nom == "mòbil" and await pg.query_selector(".brief"): await (await pg.query_selector(".brief")).screenshot(path="/tmp/brief_mobil.png")

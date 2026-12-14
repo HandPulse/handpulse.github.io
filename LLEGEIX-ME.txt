@@ -36,6 +36,8 @@ Obre-la un cop amb connexió; a partir d'aquí funciona sense xarxa.
 
 3. PROVA AMB ELS ENTRENADORS DEL CLUB (2 o 3 jornades)
 Cada entrenador, el primer dia:
+- Per provar-la abans: a la benvinguda, «Prova-ho en un minut» (un partit d'exemple per apuntar
+  un gol, una correcció i una aturada). En sortir de l'exemple no en queda res.
 - Inici > Equip i categoria (nom, categoria i temporada).
 - Inici > Plantilla (dorsal, nom i porters).
 Cada partit:
@@ -53,6 +55,10 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
   i importa-la a l'altre (Còpia de seguretat > Recuperar una còpia).
 - Si el navegador no pot desar, la barra de dalt ho avisa en vermell:
   desa una còpia de seguretat de seguida.
+- Sense connexió, l'inici ho diu: l'app funciona igual i ho desa tot a l'aparell; les dades de la
+  federació i les actualitzacions arriben quan torna la connexió.
+- Si la plantilla de la federació arriba amb un partit en joc (també al descans), no es toca res
+  del partit: s'aplica quan el partit s'acaba.
 - La finestra de còpia de seguretat mostra quant ocupen les dades.
 - Si l'app s'obre en dues finestres o pestanyes alhora al mateix aparell, la que no s'ha fet
   servir l'última s'atura («Aquesta finestra s'ha aturat») i ja no desa res, perquè no

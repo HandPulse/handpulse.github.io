@@ -1,4 +1,4 @@
-# Service worker (auditoria, punt 6): si GitHub respon amb un error (503 o 404), l'app s'obre igual amb la còpia desada, i la còpia bona
+# Service worker (auditoria, punt 6 i P1·13): si GitHub respon amb un error (503, 502, 504, 500 o 404), l'app s'obre igual amb la còpia desada, i la còpia bona
 # no es perd; els errors d'altres fitxers no es guarden mai com a còpia. La prova porta el seu propi servidor web, que pot fallar a voluntat.
 import asyncio, os, time, threading, functools, http.server, socketserver
 from playwright.async_api import async_playwright
@@ -34,7 +34,7 @@ async def main():
         await pg.reload(); await pg.wait_for_timeout(1500)
         ok(sw and await pg.evaluate("() => !!navigator.serviceWorker.controller"), "el service worker s'instal·la i controla l'app")
         copia = "() => caches.keys().then(ks => Promise.all(ks.map(k => caches.open(k).then(c => c.match('./index.html')).then(r => r ? r.text() : '')))).then(ts => ts.filter(Boolean).map(t => t.indexOf('id=\"home\"') >= 0 ? 'bona' : 'error'))"
-        for codi in (503, 404, 500):
+        for codi in (503, 404, 500, 502, 504):
             MODE["pagina"] = codi
             t0 = time.time(); await pg.goto(URL, wait_until="domcontentloaded"); t = time.time() - t0
             await pg.wait_for_timeout(400)

@@ -1,4 +1,4 @@
-# Guia d'inici: surt sola només el primer dia, 7 passos, navegació (botons, teclat, lliscar), es torna a obrir des d'Eines,
+# Guia d'inici: el primer dia surt la benvinguda i la guia s'obre des d'allà (auditoria P1·12A); 7 passos, navegació (botons, teclat, lliscar), es torna a obrir des d'Eines,
 import os
 DIR = os.path.dirname(os.path.abspath(__file__))
 HP_URL = os.environ.get("HP_URL", "http://127.0.0.1:8765/index.html")   # l'app, servida per web com a GitHub Pages
@@ -21,9 +21,13 @@ async def main():
     s = open(FITX, encoding="utf-8").read(); D = json.loads(re.search(r"^  var DICT = (\{.*\});$", s, re.M).group(1))
     code = s.replace(re.search(r"^  var DICT = .*$", s, re.M).group(0), "")
     async with async_playwright() as p:
-        # 1) usuari nou: la guia surt sola, 7 passos, i en acabar porta a la benvinguda; després de recarregar, ja no surt
+        # 1) usuari nou: surt la benvinguda (no la guia); el seu botó «Guia d'inici» obre la guia: 7 passos, i en acabar torna a la benvinguda;
+        #    després de recarregar, la benvinguda, i la guia no surt sola
         b, pg, errs = await ctx_for(p, None)
-        r = [await pg.evaluate(G)]; print("Usuari nou · en obrir l'app: " + (("guia " + r[0]["n"] + " «" + r[0]["t"] + "» · botó d'idioma: " + str(r[0]["flags"])) if r[0] else "NO SURT LA GUIA"))
+        benv = await pg.evaluate("() => document.querySelector('#ov .guide') ? 'la guia' : ((document.querySelector('#ov h2') || {}).textContent || 'res')")
+        print("%s Usuari nou · en obrir l'app: «%s»" % ("✓" if benv == "Benvingut a HandPulse" else "✗", benv))
+        await pg.evaluate("() => { const g = document.querySelector(\"#ov [data-act='guide']\"); if (g) g.click(); }"); await pg.wait_for_timeout(150)
+        r = [await pg.evaluate(G)]; print("   «Guia d'inici» de la benvinguda: " + (("guia " + r[0]["n"] + " «" + r[0]["t"] + "» · botó d'idioma: " + str(r[0]["flags"])) if r[0] else "✗ NO S'OBRE LA GUIA"))
         for k in range(6):
             await pg.evaluate("() => document.querySelector(\"#ov .guide [data-act='gnext']\").click()"); r.append(await pg.evaluate(G))
         print("   passos: " + " · ".join(x["n"] + " " + x["t"] + (" (dibuix)" if x["svg"] else " (SENSE DIBUIX)") for x in r))
@@ -32,7 +36,8 @@ async def main():
         wl = await pg.evaluate("() => (document.querySelector('#ov h2') || {}).textContent || 'res'")
         vist = await pg.evaluate("() => JSON.parse(localStorage.getItem('peli-directe:app') || '{}').guideV")
         await pg.reload(); await pg.wait_for_timeout(350)
-        des = await pg.evaluate("() => document.querySelector('#ov .guide') ? 'TORNA A SORTIR' : ((document.querySelector('#ov h2') || {}).textContent || 'cap finestra')")
+        des = await pg.evaluate("() => document.querySelector('#ov .guide') ? '✗ TORNA A SORTIR' : ((document.querySelector('#ov h2') || {}).textContent || 'cap finestra')")
+        if wl != "Benvingut a HandPulse": print("✗ en acabar la guia no torna a la benvinguda («%s»)" % wl)
         print("   en acabar: «" + wl + "» · queda vista (guideV=" + str(vist) + ") · després de recarregar: «" + des + "» · errors: " + str(errs or "cap"))
         await (await pg.query_selector("#ov .sheet")).screenshot(path="/tmp/guia_benv.png")
         await b.close()
