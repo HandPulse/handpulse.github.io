@@ -30,7 +30,8 @@ async def main():
                 await pg.evaluate(VIS, "#que [data-act='ptype'][data-v='LL']"); await pg.wait_for_timeout(100)
                 if await pg.evaluate("() => window.__peli.step() === 'zona'"): await pg.evaluate(VIS, "[data-act='zone'][data-v='9C']")
                 await pg.wait_for_timeout(120)
-                fila = await pg.evaluate("() => { const f = document.querySelector('#que .gptec'); return f ? { n: f.querySelectorAll('button').length, sel: (f.querySelector('.sel') || {}).getAttribute ? f.querySelector('.sel').getAttribute('data-v') : null, dins: [...f.querySelectorAll('button')].every(x => x.getBoundingClientRect().right <= innerWidth + 0.5) } : null; }")
+                # al mòbil la fila és a dalt de la porteria i es desplaça de costat: cada tècnica s'hi ha de poder veure i tocar
+                fila = await pg.evaluate("() => { const f = document.querySelector('#que .gptec'); return f ? { n: f.querySelectorAll('button').length, sel: (f.querySelector('.sel') || {}).getAttribute ? f.querySelector('.sel').getAttribute('data-v') : null, dins: f.getBoundingClientRect().right <= innerWidth + 0.5 && [...f.querySelectorAll('button')].every(x => { x.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = x.getBoundingClientRect(); return r.left >= -0.5 && r.right <= innerWidth + 0.5; }) && ((f.scrollLeft = 0) || true) } : null; }")
                 if tec: await pg.evaluate(VIS, "#que [data-act='tech'][data-v='%s']" % tec); await pg.wait_for_timeout(120)
                 await pg.evaluate(VIS, "#que [data-act='gres'][data-v='%s']" % res); await pg.wait_for_timeout(200)
                 # des del 8/12/2026, al nivell Complet, després d'una aturada es pregunta què passa amb la pilota

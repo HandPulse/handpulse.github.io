@@ -66,7 +66,7 @@ async def main():
                 print("   %s %-36s passos %s · desat %s" % ("✓" if bo else "✗", nom, vist, {k2: a.get(k2) for k2 in ("a", "z", "g", "pz", "po", "fz", "ty", "s", "as", "od", "rbe", "pv")} if a else None))
             if nom_dev == "mòbil":
                 await pg.evaluate(VIS, "#qui [data-act='player'][data-v='3']"); await pg.evaluate(VIS, "#que [data-act='ptype'][data-v='LL']"); await pg.evaluate(VIS, "[data-act='zone'][data-v='9C']"); await pg.wait_for_timeout(200)
-                fit = await pg.evaluate("() => { const g = document.querySelector('#que .gp'); const r = g.getBoundingClientRect(); const bs = [...g.querySelectorAll('button')].map(x => x.getBoundingClientRect()); return { dins: r.right <= innerWidth + 0.5 && bs.every(q => q.right <= innerWidth + 0.5 && q.width >= 30), minH: Math.round(Math.min(...bs.map(q => q.height))) }; }")
+                fit = await pg.evaluate("() => { const g = document.querySelector('#que .gp'); const r = g.getBoundingClientRect(); const bs = [...g.querySelectorAll('button')].filter(x => !x.closest('.gptec')).map(x => x.getBoundingClientRect()); return { dins: r.right <= innerWidth + 0.5 && bs.every(q => q.right <= innerWidth + 0.5 && q.width >= 30), minH: Math.round(Math.min(...bs.map(q => q.height))) }; }")
                 print("   %s la porteria cap a la pantalla del mòbil: %s" % ("✓" if fit["dins"] else "✗", fit)); mal += 0 if fit["dins"] else 1
                 await (await pg.query_selector("#que")).screenshot(path="/tmp/porteria_app_mobil.png")
             print("   errors: %s" % (errs or "cap")); mal += 1 if errs else 0
