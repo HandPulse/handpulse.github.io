@@ -25,8 +25,8 @@
   --navy:#1F3A5F; --brick:#8E2F2B;
   --board:#16263A; --board-ink:#E8EEF5; --board-soft:#AFC0D3; --amber:#FFC24A;
   --court:#D3DFEB; --area:#B9CCE0; --courtline:#1F3A5F; --zone:#F5F8FB; --zone-ink:#1F3A5F;
-  --goal:#2E8B57; --miss:#B54D48; --prov:#6A4C9C; --lost:#C26A1F; --won:#2F6DB5;
-  --yellow:#E3B505; --twomin:#D3562A; --red:#A8261F;
+  --goal:#1A7349; --miss:#B54D48; --prov:#6A4C9C; --lost:#A54E12; --won:#2F6DB5;
+  --yellow:#E3B505; --twomin:#B34319; --pal:#C13338; --goal-ink:#1A7349; --lost-ink:#A54E12; --red:#A8261F;
   --sel:#1F3A5F; --sel-r:#8E2F2B;
   --gk-bg:#FFF1C9; --gk-line:#E2B13C; --gk-ink:#7A5600; --riv-bg:#FBEDEB; --riv-line:#E0B0AA; --riv-ink:#8E2F2B; --us-ink:#1F3A5F;
   --font:"Barlow","Segoe UI",Roboto,system-ui,sans-serif;
@@ -36,14 +36,14 @@
   :root:not([data-theme="light"]){
     --ink:#E6ECF3; --muted:#9AABBE; --floor:#0E1721; --panel:#162232; --line:#2B3C51;
     --board:#0A121C; --court:#1B2B3D; --area:#26405C; --courtline:#9DB8D8; --zone:#21344A; --zone-ink:#DCE6F2;
-    --sel:#4675AE;
+    --sel:#4675AE; --goal-ink:#5FC08C; --lost-ink:#F09A52;
     --gk-bg:#3B3215; --gk-line:#8F7426; --gk-ink:#F2CF6B; --riv-bg:#3A2224; --riv-line:#7A3B37; --riv-ink:#F2A49E; --us-ink:#9DB8D8;
   }
 }
 :root[data-theme="dark"]{
   --ink:#E6ECF3; --muted:#9AABBE; --floor:#0E1721; --panel:#162232; --line:#2B3C51;
   --board:#0A121C; --court:#1B2B3D; --area:#26405C; --courtline:#9DB8D8; --zone:#21344A; --zone-ink:#DCE6F2;
-  --sel:#4675AE;
+  --sel:#4675AE; --goal-ink:#5FC08C; --lost-ink:#F09A52;
   --gk-bg:#3B3215; --gk-line:#8F7426; --gk-ink:#F2CF6B; --riv-bg:#3A2224; --riv-line:#7A3B37; --riv-ink:#F2A49E; --us-ink:#9DB8D8;
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -176,7 +176,7 @@ button.rival.sel{box-shadow:inset 0 0 0 4px var(--amber)}
 .goalgrid button{background:var(--zone);font-family:var(--cond);font-size:30px;font-weight:700;color:var(--muted)}
 .tipus{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .tipus button{min-height:54px;border-radius:8px;background:var(--zone);border:1px solid var(--line);font-size:16px;font-weight:600;text-align:left;padding:6px 10px}
-.tipus button b{font-family:var(--cond);font-size:21px;margin-right:8px;color:var(--lost)}
+.tipus button b{font-family:var(--cond);font-size:21px;margin-right:8px;color:var(--lost-ink)}
 
 footer{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);background:var(--panel);min-height:72px;max-height:86px;overflow:hidden}
 .pending{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;flex:0 1 auto;min-width:0;max-width:55%;overflow:hidden}
@@ -1388,7 +1388,7 @@ table.rt.cmpt td b{font-weight:700}
 .qw .ac.goal.long{font-size:15px}
 #que .ac.long{font-size:15px;line-height:1.05}
 body.compact #que .ac.long{font-size:16px}
-#que .ac.qc-G{background:#2E8B57;color:#fff}
+#que .ac.qc-G{background:var(--goal);color:#fff}
 #que .ac.qc-GA{background:#1C6E45;color:#fff}
 #que .ac.qc-GC{background:#0F766E;color:#fff}
 #que .ac.qc-A{background:#B5524C;color:#fff;box-shadow:none}
@@ -1422,7 +1422,7 @@ body.compact #que .ac.long{font-size:16px}
 .staffbar:not(.pick) button{flex:1 1 128px;min-width:0}
 
 /* informe previ: qui va jugar l'última acta del rival */
-.ultm{font-style:normal;color:var(--goal);font-size:10px;margin-right:3px;vertical-align:middle}
+.ultm{font-style:normal;color:var(--goal-ink);font-size:10px;margin-right:3px;vertical-align:middle}
 
 /* pas 2: el «De qui?», el 7 m provocat i el rebot amb dues opcions a dalt */
 .oppx{gap:6px;margin:0}
@@ -1693,7 +1693,7 @@ body.bigbtn #qui button.rival{min-height:48px}
   --board:#000000; --board-ink:#FFFFFF; --board-soft:#E6E6E6; --amber:#FFB000;
   --court:#E6EEF7; --area:#C7D7EA; --courtline:#000000; --zone:#FFFFFF; --zone-ink:#000000;
   --goal:#006B2E; --miss:#A30D0D; --prov:#4B1F8C; --lost:#A64B00; --won:#0047AB;
-  --yellow:#C79A00; --twomin:#B23A00; --red:#8B0000;
+  --yellow:#C79A00; --twomin:#B23A00; --pal:#A3161C; --goal-ink:#006B2E; --lost-ink:#A64B00; --red:#8B0000;
   --sel:#000000; --sel-r:#7A0F0A;
   --gk-bg:#FFF4CC; --gk-line:#000000; --gk-ink:#4D3500; --riv-bg:#FFECEA; --riv-line:#000000; --riv-ink:#7A0F0A; --us-ink:#002A5C}
 :root[data-theme="hc"] button,:root[data-theme="hc"] .btn{border-width:2px}
@@ -1730,7 +1730,7 @@ details.rmore[open] > summary{margin-bottom:10px}
 .brief .fft{width:100%;border-collapse:collapse;margin:4px 0 6px}
 .brief .fft th,.brief .fft td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:center}
 .brief .fft td.l{text-align:left}
-.brief .fft td.pos{color:var(--goal);font-weight:700} .brief .fft td.neg{color:var(--miss);font-weight:700}
+.brief .fft td.pos{color:var(--goal-ink);font-weight:700} .brief .fft td.neg{color:var(--miss);font-weight:700}
 .brief p.l5{margin:6px 0;line-height:1.9;font-size:15px} .brief p.l5 .chip{display:inline-block;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:14px;font-weight:500;background:var(--zone);line-height:1.6}
 .brief ul.badv{margin:4px 0;padding-left:18px} .brief ul.badv li{margin:2px 0;font-weight:600} .brief ul.badv.cap li{font-weight:400}
 
@@ -1744,7 +1744,7 @@ table.all .starb.on{color:#C9A100}
 .wpsvg .wpl{fill:none;stroke:var(--won);stroke-width:2.4}
 .wpsvg .wpn{fill:var(--goal)} .wpsvg .wpr{fill:var(--miss)}
 .wpcard ul.wpk{margin:4px 0 0;padding-left:18px} .wpcard ul.wpk li{margin:2px 0}
-.wpcard .pos{color:var(--goal);font-weight:700} .wpcard .neg{color:var(--miss);font-weight:700}
+.wpcard .pos{color:var(--goal-ink);font-weight:700} .wpcard .neg{color:var(--miss);font-weight:700}
 .rhsvg .rhbg{fill:var(--zone)} .rhsvg .rhn,.rhk.rhn{fill:#57BB8A;background:#57BB8A} .rhsvg .rhr,.rhk.rhr{fill:#EA9999;background:#EA9999} .rhsvg .rhg{fill:var(--ink)}
 .rhk{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle}
 .brief p.bwp{margin:10px 2px 4px;font-size:16px}
@@ -1806,7 +1806,7 @@ body.locked .panel.now .backstep{display:inline-block}
 .gpz.gpv button{flex-direction:column;gap:2px;font-size:12px}
 .gpz i{font-style:normal;font-size:14px}
 .gpz .gpf{background:#F1EFE8;color:#444441;border-radius:8px}
-.gpz .gpr{background:#E24B4A;color:#fff} .gpz .gpo{background:#791F1F;color:#fff}
+.gpz .gpr{background:var(--pal);color:#fff} .gpz .gpo{background:#791F1F;color:#fff}
 .gpz .gpgol{background:#27500A;color:#fff} .gpz .gpatu{background:#B5D4F4;color:#042C53}
 .gpbl{margin-top:12px;width:100%;font-size:15px;font-weight:600;padding:13px;background:#444441;color:#fff;border:0;border-radius:8px;cursor:pointer}
 body.bigbtn .gpg{grid-template-rows:48px 100px repeat(3,minmax(100px,1fr)) 8px}
@@ -1816,7 +1816,7 @@ body.bigbtn .gpg{grid-template-rows:48px 100px repeat(3,minmax(100px,1fr)) 8px}
 .rgi{position:relative}
 .rgi .rgoal{box-shadow:0 0 0 3px #E24B4A;border-radius:1px}
 .rgb{position:absolute;transform:translate(-50%,-50%);min-width:15px;height:15px;padding:0 3px;border-radius:8px;font-size:10px;font-weight:700;line-height:15px;text-align:center;box-sizing:border-box;z-index:2}
-.rgbp{background:#E24B4A;color:#fff;border:1px solid #fff} .rgbo{background:#F1EFE8;color:#444441;border:1px solid #B4B2A9}
+.rgbp{background:var(--pal);color:#fff;border:1px solid #fff} .rgbo{background:#F1EFE8;color:#444441;border:1px solid #B4B2A9}
 
 /* «Llançament» i «Assistència + llançament»: l'un al costat de l'altre */
 .ac.goal.ll{grid-column:auto;font-size:20px;line-height:1.1} body.compact .ac.goal.ll{font-size:17px}
@@ -2176,7 +2176,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     try { localStorage.setItem("peli-directe:prova", "1"); localStorage.removeItem("peli-directe:prova"); return true; }
     catch (e) { return false; }
   })();
-  var VNUM = "20261215", VERSIO = VNUM, BUILD = 3;   // VNUM: data de publicació (AAAAMMDD). BUILD: només puja si el mateix dia es publica més d'una vegada.
+  var VNUM = "20261215", VERSIO = VNUM, BUILD = 4;   // VNUM: data de publicació (AAAAMMDD). BUILD: només puja si el mateix dia es publica més d'una vegada.
   // MILLORES I ERRORS: on arriben les respostes. FB_WA = número de WhatsApp (amb prefix, p. ex. "34600000000"),
   // FB_MAIL = adreça de correu, FB_FORM = { url: ".../formResponse", fields: { who: "entry.1", imp: ..., err, miss, live, pay, dev } }
   // per enviar-les directament a un formulari de Google (totes queden en un full de càlcul). Si estan buits, es comparteixen o es copien.
