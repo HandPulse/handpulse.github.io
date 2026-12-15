@@ -55,7 +55,7 @@ async def main():
             ok(v and v["taula"], "els quatre factors, sencers a la primera vista")
             ok(v and v["plegats"] == [False, False], "possessions i rival, plegats (%s)" % (v or {}).get("plegats"))
             ok(v and v["dins"], "res surt per un costat")
-            ok(v and "rellotge continua aturat" in v["nota"], "diu que el rellotge continua aturat («%s»)" % (v or {}).get("nota"))
+            ok(v and "ellotge aturat" in v["nota"], "diu que el rellotge està aturat («%s»)" % (v or {}).get("nota"))
             f = await pg.evaluate(FILA)
             ok(f and f[0] == "Llançament | 60%3 de 5 | 75%3 de 4" and f[1] == "Pèrdues | 17%1 de 6 | 20%1 de 5" and f[2] == "Porteria | 25%1 de 4 | 25%1 de 4", "«x de y» al costat del percentatge: %s" % f)
             # un toc obre el rival; en tornar a obrir el resum, continua obert

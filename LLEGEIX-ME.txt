@@ -1,4 +1,4 @@
-HANDPULSE - VERSIÓ 20261214
+HANDPULSE - VERSIÓ 20261215
 
 Estadística d'handbol en directe per a entrenadors: partits, entrenaments,
 assistència, fitxa del rival i dades de la lliga. Funciona sense connexió i
