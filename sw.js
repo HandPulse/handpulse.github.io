@@ -1,7 +1,7 @@
 // HandPulse: funcionament sense connexió (versió 20261216).
 // En publicar una versió nova, canvia CACHE perquè els aparells la descarreguin. L'app també mira aquest número per saber si n'hi ha
 // una de nova (és un fitxer petit: així no ha de baixar l'index.html sencer). Format: «handpulse-AAAAMMDD-N» (data i número de versió).
-const CACHE = "handpulse-20261216-2";
+const CACHE = "handpulse-20261216-3";
 // Escuts i fotos de la federació (pas 2 de l'auditoria, 16/12/2026): ja no es desen aquí. Arriben d'un altre lloc web sense permís per
 // llegir-los («respostes opaques») i Chrome compta cadascun com uns 7 MB: 84 escuts sumaven 576 MB. Ara els guarda el navegador a la
 // seva memòria de sempre; si sense connexió no hi són, l'app hi posa les inicials. El magatzem d'abans («handpulse-escuts») s'esborra.
