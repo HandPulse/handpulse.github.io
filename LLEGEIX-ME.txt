@@ -10,15 +10,17 @@ manifest.webmanifest        nom, colors i icones per instal·lar-la
 sw.js                       funcionament sense connexió
 icon-192.png, icon-512.png  icones
 _proves/                    proves automàtiques (GitHub les passa soles; no surt a la web)
-.github/workflows/proves.yml  l'ordre perquè GitHub passi les proves (es crea a la web de GitHub)
+.github/workflows/proves.yml  l'ordre perquè GitHub passi les proves i, si surten totes bé, publiqui la web
 
 
 1. PUBLICAR-LA (una sola vegada)
 1. Amb el compte de GitHub, crea un repositori públic que es digui "handpulse".
 2. Puja-hi tots els fitxers d'aquesta carpeta, tal com estan.
-3. Settings > Pages > Branch: main i carpeta / (root) > Save.
-4. En un o dos minuts tindràs l'adreça: https://NOM-USUARI.github.io/handpulse
-Per actualitzar-la: substitueix index.html (i sw.js quan canviï).
+3. Settings > Pages > Build and deployment > Source: GitHub Actions (sense triar cap plantilla).
+   La web la publica el fitxer .github/workflows/proves.yml, i només si totes les proves surten bé.
+4. Quan acabin les proves (uns 15 minuts) tindràs l'adreça: https://NOM-USUARI.github.io/handpulse
+Per actualitzar-la: substitueix index.html i sw.js (sempre tots dos, amb el número nou). La versió nova
+arriba a la web quan les proves acaben en verd; si alguna falla, la web es queda amb la versió d'abans.
 Cada aparell ho detecta sol: en obrir l'app s'actualitza directament si no hi ha cap partit començat
 i sense acabar (tampoc al descans, encara que el rellotge estigui aturat). Si n'hi ha, o si l'app ja
 estava oberta, mostra a l'inici «Hi ha una versió nova» amb el botó Actualitza.
@@ -145,5 +147,10 @@ el detector d'incoherències, l'informe, el radar, editar partits, la pantalla i
 - El resultat surt a la pestanya «Actions» del repositori: verd si tot va bé, vermell si alguna falla.
 - Si alguna falla, GitHub envia un correu al compte del repositori, amb el detall de la prova.
 - Es poden tornar a passar a mà: Actions > Proves de HandPulse > Run workflow.
-- Tarden uns 5 minuts. Són gratuïtes en un repositori públic.
-- La carpeta _proves no surt a la web publicada.
+- Tarden uns 15 minuts. Són gratuïtes en un repositori públic.
+- Des del 16/12/2026, la web només es publica si totes les proves surten bé (la feina «publica», després
+  de «proves»). Una versió amb una prova en vermell no arriba als equips.
+- Tornar a una versió anterior (de fa menys de 30 dies): Actions > l'execució verda d'aquella versió >
+  Re-run all jobs. Torna a passar les proves d'aquella versió i la publica; els aparells la detecten com
+  qualsevol versió nova.
+- La carpeta _proves i la configuració de GitHub no surten a la web publicada.
