@@ -57,6 +57,10 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
   desa una còpia de seguretat de seguida.
 - Sense connexió, l'inici ho diu: l'app funciona igual i ho desa tot a l'aparell; les dades de la
   federació i les actualitzacions arriben quan torna la connexió.
+- Els escuts i les fotos de la federació els guarda el navegador, no l'app (així l'app ocupa pocs MB).
+  Sense connexió, l'escut que el navegador no tingui surt amb les inicials en un cercle de color.
+- Per saber si hi ha una versió nova, l'app mira el número de sw.js (un fitxer molt petit): per això
+  a cada versió cal pujar sempre sw.js amb el número nou.
 - Si la plantilla de la federació arriba amb un partit en joc (també al descans), no es toca res
   del partit: s'aplica quan el partit s'acaba.
 - La finestra de còpia de seguretat mostra quant ocupen les dades.

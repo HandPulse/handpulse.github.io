@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-OzpgffRCpx4Y69/XhtHc8XVNsod7HyleVvicfbXAsNo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.isquad.es; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://resultadosbalonmano.isquad.es https://docs.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-KLFeJDRCYY2nZ1slPUg6/SbOLfJ3PHTBnbbj6E77j9g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.isquad.es; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://resultadosbalonmano.isquad.es https://docs.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0F2033">
 <link rel="icon" href="icon-192.png">
@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="HandPulse">
 <meta name="color-scheme" content="light dark">
 <title>HandPulse</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" crossorigin="anonymous">
 <style>
 :root{
   box-sizing:border-box;
@@ -2306,7 +2306,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     try { localStorage.setItem("peli-directe:prova", "1"); localStorage.removeItem("peli-directe:prova"); return true; }
     catch (e) { return false; }
   })();
-  var VNUM = "20261216", VERSIO = VNUM, BUILD = 1;   // VNUM: data de publicació (AAAAMMDD). BUILD: només puja si el mateix dia es publica més d'una vegada.
+  var VNUM = "20261216", VERSIO = VNUM, BUILD = 2;   // VNUM: data de publicació (AAAAMMDD). BUILD: només puja si el mateix dia es publica més d'una vegada.
   // MILLORES I ERRORS: on arriben les respostes. FB_WA = número de WhatsApp (amb prefix, p. ex. "34600000000"),
   // FB_MAIL = adreça de correu, FB_FORM = { url: ".../formResponse", fields: { who: "entry.1", imp: ..., err, miss, live, pay, dev } }
   // per enviar-les directament a un formulari de Google (totes queden en un full de càlcul). Si estan buits, es comparteixen o es copien.
@@ -2727,10 +2727,11 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     var now = Date.now();
     if (!force && now - upd.at < 30 * 60000) return;
     upd.at = now;
-    fetch(location.pathname + "?hpchk=" + now, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
-      var q = /var VNUM = "([^"]+)"/.exec(t || ""), qb = /BUILD = (\d+)/.exec(t || "");
+    // el número de la versió publicada és a sw.js (1,6 KB): abans es baixava l'index.html sencer (505 KB) a cada obertura i cada 30 minuts
+    fetch(location.pathname.replace(/[^\/]*$/, "") + "sw.js?hpchk=" + now, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      var q = /const CACHE = "handpulse-(\d{8})-(\d+)"/.exec(t || "");
       if (!q) return;
-      var nv = q[1] + "." + (qb ? qb[1] : "1");
+      var nv = q[1] + "." + q[2];
       if (nv === VNUM + "." + BUILD) return;
       upd.ver = nv;
       // En obrir l'app, si no hi ha cap partit en marxa ni cap acció a mig apuntar, s'actualitza directament (un sol intent).
@@ -6348,10 +6349,10 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     return (w.slice(0, 3).map(function (x) { return x.charAt(0); }).join("") || "?").toUpperCase();
   }
   function crestHTML(name, own, cls) {
-    var src = crestSrc(name, own);
-    if (src) return '<img class="crest' + (cls ? " " + cls : "") + '" src="' + esc(src) + '" alt="">';
-    var hh = 0, str = String(name || "");
+    var src = crestSrc(name, own), hh = 0, str = String(name || "");
     for (var i = 0; i < str.length; i++) hh = (hh * 31 + str.charCodeAt(i)) % 360;
+    // si la imatge no arriba (sense connexió i sense còpia al navegador), el gestor «error» hi posa les inicials (data-hpini, data-hph)
+    if (src) return '<img class="crest' + (cls ? " " + cls : "") + '" src="' + esc(src) + '" alt="" data-hpini="' + esc(crestInitials(name)) + '" data-hph="' + hh + '">';
     return '<span class="crest badge' + (cls ? " " + cls : "") + '" style="background:hsl(' + hh + ',45%,30%)">' + esc(crestInitials(name)) + "</span>";
   }
   function crestRow(own) {
@@ -8143,7 +8144,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
   }
   // consultes a la federació amb un límit de temps: si l'script no respon, l'app no es queda esperant
   // (la lectura d'actes converteix PDF i té més marge)
-  var LG_TEMPS = { actes: 90000, acta: 60000, clubfotos: 60000, darrera: 60000 };
+  var LG_TEMPS = { actes: 90000, acta: 60000, clubfotos: 60000, darrera: 60000, def: 40000 };
   // la federació no respon (l'script ho sap: «bloquejada»): durant 30 minuts l'app no hi torna a preguntar i ho diu a l'instant,
   // amb la data de les últimes dades que té (les fa servir mentrestant)
   var fedDown = 0;
@@ -8162,7 +8163,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
   function lgApi(p) {
     if (fedIsDown()) return Promise.reject(new Error("bloquejada"));
     var qs = Object.keys(p).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(p[k]); }).join("&");
-    var ms = LG_TEMPS[p.a] || 40000, ctl = typeof AbortController !== "undefined" ? new AbortController() : null, tm = null;
+    var ms = LG_TEMPS[p.a] || LG_TEMPS.def, ctl = typeof AbortController !== "undefined" ? new AbortController() : null, tm = null;
     var req = fetch(LEAGUE_API + "?" + qs, ctl ? { cache: "no-store", signal: ctl.signal } : { cache: "no-store" }).then(function (r) { return r.json(); });
     var lim = new Promise(function (res, rej) { tm = setTimeout(function () { if (ctl) { try { ctl.abort(); } catch (e) {} } rej(new Error("temps")); }, ms); });
     return Promise.race([req, lim]).then(function (v) { clearTimeout(tm); if (v && v.bloquejada) { fedMark(); throw new Error("bloquejada"); } return v; }, function (e) { clearTimeout(tm); throw e; });
@@ -8262,9 +8263,9 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     lg.busy = true; lg.err = ""; if (!quiet) render();
     var alhora = !!(app.ownId && (app.fedSyncAt !== todayISO() || !quiet));
     if (alhora) fedSync(true);
-    fetch(LEAGUE_API + "?url=" + encodeURIComponent(app.compUrl) + (force ? "&force=1" : ""), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    // amb temps màxim, com la resta de consultes (auditoria 2·F16): si la federació no respon, l'avís de sempre i es pot tornar a provar
+    lgApi(force ? { url: app.compUrl, force: 1 } : { url: app.compUrl }).then(function (d) {
       lg.busy = false;
-      if (d && d.bloquejada) { fedMark(); lg.err = fedErrMsg(); if (!quiet) toast(lg.err); render(); return; }
       if (!d || !d.ok) { lg.err = T(FED_CANVI); if (!quiet) toast(lg.err); render(); return; }
       applyLeague(d);
       if (app.ownAsk && (app.teamsFed || []).length) { if (!quiet || !modal) { modal = "ownpick"; } render(); return; }
@@ -11712,7 +11713,18 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
       if (vis) { rqFlush(); dailyPing(); checkUpdate(false); }
     });
     window.addEventListener("pagehide", function () { hbWrite(true); });
-    document.addEventListener("error", function (e) { var t = e.target; if (t && t.tagName === "IMG" && t.hasAttribute("data-hperr")) t.remove(); }, true);
+    document.addEventListener("error", function (e) {
+      var t = e.target;
+      if (!t || t.tagName !== "IMG") return;
+      if (t.hasAttribute("data-hperr")) { t.remove(); return; }   // foto d'un jugador: queden les inicials que hi ha a sota
+      if (t.hasAttribute("data-hpini") && t.parentNode) {          // escut: les inicials en un cercle de color
+        var b = document.createElement("span");
+        b.className = String(t.className || "crest").replace(/^crest\b/, "crest badge");
+        b.style.background = "hsl(" + (parseInt(t.getAttribute("data-hph"), 10) || 0) + ",45%,30%)";
+        b.textContent = t.getAttribute("data-hpini") || "?";
+        t.parentNode.replaceChild(b, t);
+      }
+    }, true);
     window.addEventListener("online", rqFlush);
     // l'avís de l'inici apareix i desapareix sol
     window.addEventListener("online", function () { if (view === "home" && !modal) render(); });
@@ -11767,7 +11779,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
   window.__peli.tfix = TFIX;   // per a les proves
   window.__peli.store = { get: lsGet, set: lsSet, kb: storageKB, lskb: lsKB, idb: function () { return !!MC; } };   // per a les proves Object.defineProperty(window.__peli, "modal", { get: function () { return modal; } });
   window.__peli.shareIds = shareIds; window.__peli.openShared = openShared; window.__peli.isView = function () { return !!VIEW; };
-  window.__peli.lg = lg; window.__peli.alertCheck = alertCheck; window.__peli.alertReset = function () { alertAt = 0; }; window.__peli.applyLeague = applyLeague; window.__peli.leagueFetch = leagueFetch; window.__peli.setLeagueApi = function (u) { LEAGUE_API = u; }; window.__peli.nkey = nkey;
+  window.__peli.lg = lg; window.__peli.LG_TEMPS = LG_TEMPS; window.__peli.alertCheck = alertCheck; window.__peli.alertReset = function () { alertAt = 0; }; window.__peli.applyLeague = applyLeague; window.__peli.leagueFetch = leagueFetch; window.__peli.setLeagueApi = function (u) { LEAGUE_API = u; }; window.__peli.nkey = nkey;
   window.__peli.checkUpdate = checkUpdate; window.__peli.upd = upd; window.__peli.setBoot = function (t) { bootAt = t; };
   window.__peli.rqLoad = rqLoad; window.__peli.report = report; window.__peli.matchStats = matchStats; window.__peli.rqFlush = rqFlush; window.__peli.liveMatch = liveMatch; window.__peli.poss = function (mm, e) { var L = withMirrors(mm); return [possOf(L, e), possSeq(L, e).filter(function (g) { return !g.open; }).length]; }; window.__peli.fedIsDown = fedIsDown;
   }

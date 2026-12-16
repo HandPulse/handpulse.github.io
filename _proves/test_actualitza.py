@@ -1,6 +1,7 @@
 # Versió nova publicada (auditoria P1·13): l'app no s'actualitza sola amb un partit començat i sense acabar, tampoc al descans amb el
 # rellotge aturat (ho avisa a l'inici i es fa amb el botó); sense partit en marxa, o amb el partit acabat, sí que s'actualitza sola.
 # L'app només ho comprova a la web publicada (https): aquí se serveix la mateixa app com si fos a https, i la comprovació troba una versió nova.
+# Des del 16/12 (auditoria 3·A5, 2·F19) la comprovació mira el número de sw.js (1,6 KB), no l'index.html sencer (505 KB).
 import os
 DIR = os.path.dirname(os.path.abspath(__file__))
 HP_URL = os.environ.get("HP_URL", "http://127.0.0.1:8765/index.html")   # l'app, servida per web com a GitHub Pages
@@ -35,14 +36,20 @@ async def main():
     async with async_playwright() as p:
         for nom, cur, mm, sola in CASOS:
             b = await p.chromium.launch(); ctx = await b.new_context(viewport={"width": 1280, "height": 860}, service_workers="block"); await ctx.add_init_script(INIT(cur, mm))
+            chk = []
             async def rt(r):
                 u = r.request.url
                 if not u.startswith(WEB): await r.abort(); return
                 cami = u[len(WEB):].split("?")[0] or "index.html"
                 resp = await r.fetch(url=BASE + cami)
                 if "hpchk=" in u:   # la web publicada ja té una versió més nova
-                    t = re.sub(r'var VNUM = "[^"]+"', 'var VNUM = "20991231"', await resp.text(), count=1)
-                    await r.fulfill(status=200, content_type="text/html; charset=utf-8", body=t)
+                    t = await resp.text(); chk.append((cami, len(t.encode("utf-8"))))
+                    if cami == "sw.js":
+                        t = re.sub(r'const CACHE = "handpulse-[^"]+"', 'const CACHE = "handpulse-20991231-1"', t, count=1)
+                        await r.fulfill(status=200, content_type="text/javascript; charset=utf-8", body=t)
+                    else:
+                        t = re.sub(r'var VNUM = "[^"]+"', 'var VNUM = "20991231"', t, count=1)
+                        await r.fulfill(status=200, content_type="text/html; charset=utf-8", body=t)
                 else: await r.fulfill(response=resp)
             await ctx.route("**/*", rt)
             pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:150]))
@@ -53,6 +60,8 @@ async def main():
                 await pg.evaluate(CLOSE); await pg.evaluate("() => { const h = document.querySelector(\"[data-act='home']\"); if (h) h.dispatchEvent(new MouseEvent('click', { bubbles: true })); }"); await pg.wait_for_timeout(300)
                 bar = await pg.evaluate("() => !!document.querySelector(\"#home [data-act='updnow']\")")
                 ok(not nav and bar, "%s: no s'actualitza sola, i l'inici avisa amb el botó «Actualitza» (%s)" % (nom, "s'ha actualitzat" if nav else ("avís" if bar else "sense avís")))
+            ok(chk and all(c == "sw.js" for c, n in chk) and max(n for c, n in chk) < 20000,
+               "la comprovació només baixa sw.js (%s), no l'index.html sencer" % ", ".join("%s %.1f KB" % (c, n / 1024) for c, n in chk))
             ok(not errs, "sense errors (%s)" % (errs or "cap"))
             await b.close()
         print("RESUM: %s" % ("tot correcte" if not mal else "%d problemes" % mal))

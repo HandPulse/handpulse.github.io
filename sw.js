@@ -1,16 +1,18 @@
-// HandPulse: funcionament sense connexió (versió 20261214).
-// En publicar una versió nova, canvia CACHE perquè els aparells la descarreguin.
-const CACHE = "handpulse-20261216-1";
-// Escuts oficials de la federació: es guarden la primera vegada i després surten a l'instant, també sense connexió.
-// Aquest magatzem no s'esborra en canviar de versió (si un club canvia d'escut, la imatge té una adreça nova).
-const ESCUTS = "handpulse-escuts";
+// HandPulse: funcionament sense connexió (versió 20261216).
+// En publicar una versió nova, canvia CACHE perquè els aparells la descarreguin. L'app també mira aquest número per saber si n'hi ha
+// una de nova (és un fitxer petit: així no ha de baixar l'index.html sencer). Format: «handpulse-AAAAMMDD-N» (data i número de versió).
+const CACHE = "handpulse-20261216-2";
+// Escuts i fotos de la federació (pas 2 de l'auditoria, 16/12/2026): ja no es desen aquí. Arriben d'un altre lloc web sense permís per
+// llegir-los («respostes opaques») i Chrome compta cadascun com uns 7 MB: 84 escuts sumaven 576 MB. Ara els guarda el navegador a la
+// seva memòria de sempre; si sense connexió no hi són, l'app hi posa les inicials. El magatzem d'abans («handpulse-escuts») s'esborra.
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener("install", e => {
   // En instal·lar, sempre fitxers nous de GitHub, mai còpies velles del navegador.
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== ESCUTS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // tot el que no és d'aquesta versió fora: les versions d'abans i els escuts desats com a respostes opaques
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const req = e.request;
@@ -49,13 +51,9 @@ self.addEventListener("fetch", e => {
       return res;
     })));
   } else if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
+    // les lletres: l'app les demana amb permís de lectura (crossorigin), i només es desen si han arribat bé (mai una resposta opaca)
     e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res.ok || res.type === "opaque") c.put(req, res.clone());
-      return res;
-    }).catch(() => hit || Response.error()))));
-  } else if (/(^|\.)isquad\.es$/.test(url.hostname) && url.pathname.indexOf("/images/") >= 0) {
-    e.respondWith(caches.open(ESCUTS).then(c => c.match(req, { ignoreVary: true }).then(hit => hit || fetch(req).then(res => {
-      if (res.ok || res.type === "opaque") c.put(req, res.clone());
+      if (res.ok) c.put(req, res.clone());
       return res;
     }).catch(() => hit || Response.error()))));
   }
