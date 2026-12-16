@@ -48,7 +48,7 @@ async def main():
         resum_nou = await pg.evaluate(RESUM)
         ok(resum_nou == resum_vell and len(resum_nou) > 100, "l'informe de temporada és idèntic al de la versió d'abans (%d caràcters)" % len(resum_nou), mal)
         fv = await pg.evaluate("() => { const id = Object.keys(window.__peli.app.index).find(x => x !== window.__peli.app.current); const mm = window.__peli.store.get('peli-directe:m:' + id); return [id, mm && mm.fv, mm && mm.acts.length]; }")
-        ok(fv[1] == 1 and fv[2] > 0, "un partit antic (%s) s'obre amb la versió de format %s i %s accions" % (fv[0], fv[1], fv[2]), mal)
+        ok(fv[1] == 2 and fv[2] > 0, "un partit antic (%s) s'obre amb la versió de format %s i %s accions" % (fv[0], fv[1], fv[2]), mal)
         # B) tancament de cop just després d'apuntar
         print("B) Apuntar i tancar l'app de cop:")
         n0 = await pg.evaluate("() => window.__peli.m ? window.__peli.m.acts.length : -1")

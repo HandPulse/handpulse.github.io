@@ -11,7 +11,7 @@ def A(i, e, d, a, **x):
     r.update(x); return r
 P01 = {"id": "P01", "uid": "uprova1", "rival": "CH Rival", "date": "2026-12-06", "durada": 30, "part": 2, "clock": {"acc": 1800, "start": None}, "gk": 1, "rgk": 16, "rivals": [], "done": True,
        "squad": [1, 3, 5, 7, 9], "noms": {"1": "Jugador 1", "3": "Jugador 3", "5": "Jugador 5", "7": "Jugador 7", "9": "Antic Jugat"},
-       "acts": [A(1, "N", 3, "G", s=5), A(2, "R", 4, "G"), A(3, "N", 9, "G"), A(4, "N", None, "AM", o="A"), A(5, "N", 7, "PER")], "seq": 5, "comp": "Lliga", "jor": "10", "upd": 5}
+       "acts": [A(1, "N", 3, "G", s=5), A(2, "R", 4, "G"), A(3, "N", 9, "G"), A(4, "N", None, "TG", o="A"), A(5, "N", 7, "PER")], "seq": 5, "comp": "Lliga", "jor": "10", "upd": 5}
 APP = {"v": 1, "team": "UE Sarrià", "cat": "Infantil Masculí", "season": "2026-27", "durada": 30, "current": None, "seen": 1, "gkFixAt": "x", "guideV": 1, "lang": "ca",
        "roster": [{"d": d, "n": "Jugador %d" % d, "gk": d in (1, 12)} for d in range(1, 17)],
        "rosterOld": [{"d": 9, "n": "Antic Jugat"}, {"d": 21, "n": "Antic Absent"}],

@@ -80,10 +80,11 @@ async def main():
         rara["app"]["dorsHist"] = [{"n": "", "d": 4}, {"n": "Àlex Roca", "d": "x"}, "res", {"n": "Àlex Roca", "d": 19, "fins": "ahir"}]
         json.dump(rara, open("/tmp/copia_rara.json", "w", encoding="utf-8"))
         r = await importa(pg, "/tmp/copia_rara.json")
-        pol = (r["goals"] or {}).get("pol marti", [])
-        ok(len(pol) == 1 and pol[0]["t"] == 70 and "l" not in pol[0] and "alex roca" not in (r["goals"] or {}),
-           "objectius estranys: només s'afegeix el bo, i sense l'enllaç que no és web (%s)" % pol)
-        ok(r["dors"] == [{"n": "Àlex Roca", "d": 19, "fins": ""}], "canvis de dorsal estranys: només el bo (%s)" % r["dors"])
+        msg = await pg.evaluate("() => (document.getElementById('bkmsg') || {}).textContent || ''")
+        # fitxers segurs (16/12): una còpia amb dades que l'app no fa mai (un enllaç «javascript:», un objectiu sense xifra, un dorsal «x»,
+        # la data «ahir»...) no s'importa: avisa i no es toca res
+        ok(not r["goals"] and not r["dors"] and r["ix"] == ["P01"] and "no s'ha importat res" in msg,
+           "una còpia amb objectius i canvis de dorsal que l'app no fa mai no s'importa i ho diu (%s)" % msg[:90])
         ok(not pg._errs, "sense errors (%s)" % (pg._errs or "cap")); await b.close()
         print("RESUM: %s" % ("tot correcte" if not mal else "%d problemes" % mal))
 asyncio.run(main())

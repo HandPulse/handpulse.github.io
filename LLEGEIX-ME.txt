@@ -1,4 +1,4 @@
-HANDPULSE - VERSIÓ 20261215
+HANDPULSE - VERSIÓ 20261216
 
 Estadística d'handbol en directe per a entrenadors: partits, entrenaments,
 assistència, fitxa del rival i dades de la lliga. Funciona sense connexió i
@@ -68,6 +68,9 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
   mateix rival es conserven tots dos.
 - Compartir un partit (per WhatsApp, correu...): el fitxer porta aquell partit, el nom i la
   categoria de l'equip i només els jugadors i el cos tècnic que hi surten.
+- Abans d'obrir un partit compartit o una còpia, l'app en revisa totes les dades. Si en porta
+  alguna que HandPulse no fa mai (per exemple, text on hi ha d'anar un dorsal), no s'obre i surt
+  un avís: el fitxer pot estar malmès o manipulat. Els fitxers fets amb HandPulse s'obren com sempre.
 
 
 5. SI ALGUNA COSA FALLA
