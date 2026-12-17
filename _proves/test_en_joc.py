@@ -113,13 +113,15 @@ async def main():
         await sel("TEMP"); sc = await pg.evaluate(SCORE); nota = await pg.evaluate("() => (document.querySelector('#rep .livenote') || {}).textContent || ''")
         ok(sc[:2] == [str(sum(GN) + 4), str(sum(GR) + 2)] and sc[2].startswith("9 partits") and not nota, "la temporada ja el compta: %s, sense nota" % sc)
         await tanca()
-        # F) un partit d'un altre dia que no es va tancar amb «Fi partit»: compta i diu «Heu…» (com fins ara)
+        # F) un partit d'un altre dia que es va quedar a la 1a part, sense «Fi partit»: el seu informe diu «Heu…» com fins ara, però ja no compta
+        #    a la temporada fins que es tanqui (decisió del 16/12/2026, auditoria 2·F11; abans hi comptava)
         await pg.evaluate("() => { const ix = window.__peli.app.index.P08; ix.done = false; const mm = window.__peli.matchOf('P08'); delete mm.done; mm.part = 1; window.__peli.store.set('peli-directe:m:P08', mm); }")
         await pg.evaluate("() => { window.__peli.rep.sel = 'P08'; window.__peli.openReport(); }"); await pg.wait_for_timeout(700)
         k = await pg.evaluate(KEY); sc = await pg.evaluate(SCORE)
         ok(k.startswith("Heu perdut 18–26") and "En joc" not in sc[2] and "Descans" in sc[2], "un partit d'un altre dia sense «Fi partit»: «%s» · «%s»" % (k[:20], sc[2][:30]))
-        await sel("TEMP"); sc = await pg.evaluate(SCORE)
-        ok(sc[2].startswith("9 partits"), "i continua comptant a la temporada (%s)" % sc[2][:12])
+        await sel("TEMP"); sc = await pg.evaluate(SCORE); nota = await pg.evaluate("() => (document.querySelector('#rep .livenote') || {}).textContent || ''")
+        ok(sc[2].startswith("8 partits") and nota.startswith("Un partit d'un altre dia està sense acabar i no hi compta"),
+           "i ja no compta a la temporada, amb la nota (%s · «%s»)" % (sc[2][:12], nota[:70]))
         ok(not errs, "sense errors (%s)" % (errs or "cap"))
         await b.close()
         # G) en castellà

@@ -18,7 +18,7 @@ _proves/                    proves automàtiques (GitHub les passa soles; no sur
 2. Puja-hi tots els fitxers d'aquesta carpeta, tal com estan.
 3. Settings > Pages > Build and deployment > Source: GitHub Actions (sense triar cap plantilla).
    La web la publica el fitxer .github/workflows/proves.yml, i només si totes les proves surten bé.
-4. Quan acabin les proves (uns 15 minuts) tindràs l'adreça: https://NOM-USUARI.github.io/handpulse
+4. Quan acabin les proves (uns 30 minuts) tindràs l'adreça: https://NOM-USUARI.github.io/handpulse
 Per actualitzar-la: substitueix index.html i sw.js (sempre tots dos, amb el número nou). La versió nova
 arriba a la web quan les proves acaben en verd; si alguna falla, la web es queda amb la versió d'abans.
 Cada aparell ho detecta sol: en obrir l'app s'actualitza directament si no hi ha cap partit començat
@@ -53,8 +53,17 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
 4. LES DADES
 - Es desen a l'aparell i no s'envien enlloc.
 - Desa una còpia de seguretat després de cada partit: Inici > Còpia de seguretat.
+- Comprova-la: a la mateixa finestra, tria el fitxer desat i toca «Comprova la còpia». L'app el
+  llegeix i el compara amb el que hi ha a l'aparell (cada partit amb totes les seves accions, la
+  plantilla i l'assistència), sense tocar res. La finestra diu si l'última còpia s'ha comprovat.
 - Per passar-les a un altre aparell o a una versió nova: desa la còpia en un
-  i importa-la a l'altre (Còpia de seguretat > Recuperar una còpia).
+  i importa-la a l'altre (Còpia de seguretat > tria el fitxer > Importa la còpia).
+- Tancar una temporada: abans d'esborrar-ne res, el fitxer de la temporada s'ha de comprovar;
+  si no hi és tot, no es pot esborrar.
+- Un partit compta a la temporada quan s'acaba: amb «Fi partit» o quan el rellotge arriba al
+  final de la 2a part (igual que a la llista de partits). Si un partit d'un altre dia es queda
+  sense acabar, l'inici ho avisa i no compta fins que es tanca («Revisa'l»: continuar-lo o tancar-lo).
+  El partit d'exemple no compta mai a la temporada.
 - Si el navegador no pot desar, la barra de dalt ho avisa en vermell:
   desa una còpia de seguretat de seguida.
 - Sense connexió, l'inici ho diu: l'app funciona igual i ho desa tot a l'aparell; les dades de la
@@ -160,7 +169,7 @@ el detector d'incoherències, l'informe, el radar, editar partits, la pantalla i
 - El resultat surt a la pestanya «Actions» del repositori: verd si tot va bé, vermell si alguna falla.
 - Si alguna falla, GitHub envia un correu al compte del repositori, amb el detall de la prova.
 - Es poden tornar a passar a mà: Actions > Proves de HandPulse > Run workflow.
-- Tarden uns 15 minuts. Són gratuïtes en un repositori públic.
+- Les proves i la publicació tarden uns 30 minuts. Són gratuïtes en un repositori públic.
 - Des del 16/12/2026, la web només es publica si totes les proves surten bé (la feina «publica», després
   de «proves»). Una versió amb una prova en vermell no arriba als equips.
 - Tornar a una versió anterior (de fa menys de 30 dies): Actions > l'execució verda d'aquella versió >
