@@ -6,7 +6,9 @@ HP_URL = os.environ.get("HP_URL", "http://127.0.0.1:8765/index.html")   # l'app,
 import asyncio, json
 from playwright.async_api import async_playwright
 exec(open(os.path.join(DIR, 'fonts.py')).read())
-def APP(lang): return {"v": 1, "team": "UE Sarrià", "cat": "Infantil Masculí", "durada": 30, "current": None, "roster": [{"d": 7, "n": "Pol", "gk": False}], "seen": 1, "gkFixAt": "x", "index": {}, "guideV": 1, "lang": lang}
+# un entrenador que va dir «Sí» als informes (des del 17/12/2026, un perfil sense cap tria veu la pregunta i no envia res: test_excel_diag.py)
+def APP(lang): return {"v": 1, "team": "UE Sarrià", "cat": "Infantil Masculí", "durada": 30, "current": None, "roster": [{"d": 7, "n": "Pol", "gk": False}], "seen": 1, "gkFixAt": "x", "index": {}, "guideV": 1, "lang": lang,
+                       "diagErr": True, "diagUse": True}
 def INIT(lang): return "window.__hpTest = true; if (!sessionStorage.getItem('ini')) { sessionStorage.setItem('ini', '1'); localStorage.setItem('peli-directe:app', " + json.dumps(json.dumps(APP(lang))) + "); }"
 CLOSE = "() => { const c = document.querySelector(\"#ov [data-act='close']\"); if (c && !document.getElementById('ov').hidden) c.click(); }"
 ESPERAT = {"ca": ("el nom de l'equip i la categoria", "no s'envia res"), "es": ("el nombre del equipo y la categoría", None)}

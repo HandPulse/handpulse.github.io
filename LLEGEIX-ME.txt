@@ -45,6 +45,9 @@ Cada entrenador, el primer dia:
 Cada partit:
 - Partit nou > tria la convocatòria (fins a 16) > Comença.
 - Apunta-ho tot; en acabar, desa la còpia de seguretat i obre l'informe.
+- Al mòbil, la barra de baix té «Desfés», «Corregeix», «★» i «Més»; «Més» obre «Totes les accions»,
+  «Per jugador» i «Informe». A la tauleta i l'ordinador hi són tots a la vista.
+- Per ajustar el rellotge (−1′, +1′, −10″, +10″), toca el rellotge: a tots els aparells és al seu menú.
 Al final de la prova:
 - Inici > Millores i errors. Hi van sols l'aparell, la versió i l'últim error, si n'hi ha hagut.
 Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta i si la pagarien.
@@ -62,7 +65,8 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
   si no hi és tot, no es pot esborrar.
 - Un partit compta a la temporada quan s'acaba: amb «Fi partit» o quan el rellotge arriba al
   final de la 2a part (igual que a la llista de partits). Si un partit d'un altre dia es queda
-  sense acabar, l'inici ho avisa i no compta fins que es tanca («Revisa'l»: continuar-lo o tancar-lo).
+  sense acabar, l'inici ho avisa i no compta fins que es tanca («Revisa'l»: continuar-lo o tancar-lo;
+  si era una prova, «Esborra'l»).
   El partit d'exemple no compta mai a la temporada.
 - Si el navegador no pot desar, la barra de dalt ho avisa en vermell:
   desa una còpia de seguretat de seguida.
@@ -94,6 +98,9 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
   les seves accions compten per al total de l'equip, però no se sumen a la fila de qui porta ara
   el seu dorsal. Els que continuen a l'equip surten com sempre, amb el dorsal i el nom d'ara.
 - La comparació amb l'acta oficial fa servir els dorsals i els noms d'aquell dia, com l'acta.
+- «Excel (CSV)» a l'informe: totes les accions en un fitxer per a l'Excel. La columna Equip sempre
+  porta un nom (el de l'equip, el de la federació o «El nostre equip») i l'última columna, «Codi del
+  partit» (P01...), permet ajuntar fitxers de diversos partits o aparells.
 - Compartir un partit (per WhatsApp, correu...): el fitxer porta aquell partit, el nom i la
   categoria de l'equip i només els jugadors i el cos tècnic que hi surten.
 - Abans d'obrir un partit compartit o una còpia, l'app en revisa totes les dades. Si en porta
@@ -110,7 +117,8 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
 Mentre duren les proves, l'app envia uns informes a un full de càlcul que només veu
 l'equip de HandPulse. Serveixen per arreglar errors i saber què cal millorar.
 La primera vegada que s'obre l'app, pregunta si es volen enviar (Sí o No). Mentre no es tria,
-no s'envia ni es guarda cap informe. Qui ja la feia servir no veu la pregunta i els manté com els tenia.
+no s'envia ni es guarda cap informe. Qui ja la feia servir sense haver triat mai veu la pregunta un
+sol cop, i fins que no respon no s'envia res; qui ja havia triat ho manté com ho tenia.
 Cada entrenador els pot canviar quan vulgui a Inici > Privacitat i diagnòstics,
 amb dos interruptors:
 - Informes d'errors: quan alguna cosa falla, quan l'app es bloqueja més de 8 segons

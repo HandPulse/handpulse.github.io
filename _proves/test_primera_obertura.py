@@ -1,5 +1,6 @@
 # Primera obertura (auditoria P1·14A): l'app pregunta si es volen enviar informes d'errors i d'ús abans d'enviar res. Mentre no es tria,
-# no es guarda ni s'envia cap informe; «No» els desactiva tots dos i «Sí», tots dos. Qui ja feia servir l'app no veu la pregunta.
+# no es guarda ni s'envia cap informe; «No» els desactiva tots dos i «Sí», tots dos. Qui ja feia servir l'app i havia triat no veu la
+# pregunta; qui la feia servir sense haver triat mai la veu un sol cop i, fins que respon, no s'envia res (decisió 4 del 17/12/2026).
 import os
 DIR = os.path.dirname(os.path.abspath(__file__))
 HP_URL = os.environ.get("HP_URL", "http://127.0.0.1:8765/index.html")   # l'app, servida per web com a GitHub Pages
@@ -52,11 +53,21 @@ async def main():
         ok(st == [0, True, True] and "l'app envia sola informes" in txt and not await pg.evaluate("() => !!document.querySelector('#ov .diagq')"), "«Sí»: tots dos activats i la benvinguda ja no pregunta (%s)" % st)
         ok(await pg.evaluate(CUA) == 2, "amb «Sí», els informes es guarden per enviar")
         ok(not errs, "sense errors (%s)" % (errs or "cap")); await b.close()
-        # C) qui ja feia servir l'app: cap pregunta, i tot com abans
-        print("C) Qui ja la feia servir:")
+        # C) qui ja feia servir l'app sense haver triat mai: la pregunta un sol cop i, fins que respon, res guardat ni enviat
+        print("C) Qui ja la feia servir sense haver triat:")
         b, pg, errs = await obre("window.__hpTest = true; if (!sessionStorage.getItem('ini')) { sessionStorage.setItem('ini', '1'); localStorage.setItem('peli-directe:app', " + json.dumps(json.dumps(VELL)) + "); }")
         await pg.evaluate(CLOSE); await pg.wait_for_timeout(200)
-        ok(not await pg.evaluate("() => !!document.querySelector('.diagbar, .diagq')") and await pg.evaluate(ESTAT) == [0, None, None], "no veu cap pregunta")
+        ok(await pg.evaluate("() => !!document.querySelector('#home .diagbar')") and await pg.evaluate(ESTAT) == [1, None, None], "veu la pregunta a l'inici")
+        ok(await pg.evaluate(CUA) == 0, "fins que no respon, no es guarda ni s'envia cap informe")
+        await pg.evaluate(T("#home .diagbar [data-act='diagyes']")); await pg.wait_for_timeout(300)
+        ok(await pg.evaluate(ESTAT) == [0, True, True] and await pg.evaluate(CUA) == 2 and not await pg.evaluate("() => !!document.querySelector('.diagbar, .diagq')"),
+           "en respondre «Sí», els informes funcionen i la pregunta ja no surt")
+        ok(not errs, "sense errors (%s)" % (errs or "cap")); await b.close()
+        # D) qui ja feia servir l'app i havia triat: cap pregunta, i tot com abans
+        print("D) Qui ja la feia servir i havia triat:")
+        b, pg, errs = await obre("window.__hpTest = true; if (!sessionStorage.getItem('ini')) { sessionStorage.setItem('ini', '1'); localStorage.setItem('peli-directe:app', " + json.dumps(json.dumps(dict(VELL, diagErr=True, diagUse=True))) + "); }")
+        await pg.evaluate(CLOSE); await pg.wait_for_timeout(200)
+        ok(not await pg.evaluate("() => !!document.querySelector('.diagbar, .diagq')") and await pg.evaluate(ESTAT) == [0, True, True], "no veu cap pregunta")
         ok(await pg.evaluate(CUA) == 2, "els informes funcionen com fins ara")
         ok(not errs, "sense errors (%s)" % (errs or "cap")); await b.close()
         print("RESUM: %s" % ("tot correcte" if not mal else "%d problemes" % mal))

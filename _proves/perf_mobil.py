@@ -63,7 +63,9 @@ async def main():
                 else:   # una pregunta que aquest guió no fa: es cancel·la l'acció perquè no bloquegi les següents
                     await pg.evaluate("() => { const c = document.querySelector('[data-act=\"cancel\"]'); if (c) c.click(); }"); await pg.wait_for_timeout(30); break
         ts = [x for x in ts if x >= 0]; ts.sort()
-        rep = await pg.evaluate(CLICK, "[data-act='report']"); await pg.wait_for_timeout(300)
+        # al mòbil, «Informe» és dins de «Més» (des del 17/12/2026)
+        await pg.evaluate(CLICK, "#foot [data-act='fmes']"); await pg.wait_for_timeout(200)
+        rep = await pg.evaluate(CLICK, "#ov [data-act='report']"); await pg.wait_for_timeout(300)
         tabs = []
         for t in ("jugadors", "parcials", "rival", "compara"):
             tabs.append((t, round(await pg.evaluate("(v) => { const e = [...document.querySelectorAll(\"#rep [data-act='rtab']\")].find(x => x.getAttribute('data-v') === v); if (!e) return -1; const t0 = performance.now(); e.click(); return performance.now() - t0; }", t))))

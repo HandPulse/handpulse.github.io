@@ -11,7 +11,8 @@ def A(i, t, p, e, d, a): return {"i": i, "t": t, "p": p, "e": e, "d": d, "a": a,
 P09 = {"id": "P09", "uid": "uprova9", "rival": "CH Avui", "date": "2026-12-13", "durada": 30, "part": 2, "clock": {"acc": 1800, "start": None}, "gk": 1, "rgk": 16, "rivals": [],
        "acts": [A(1, 60, 1, "N", 7, "G"), A(2, 400, 1, "R", 4, "G"), A(3, 1000, 2, "N", 9, "G")], "seq": 3, "squad": [1, 3, 5, 7, 9, 11], "comp": "Lliga Catalana", "jor": "9", "upd": 1}
 def APP(**x):
-    a = {"v": 1, "team": "UE Sarrià", "cat": "Infantil Masculí", "durada": 30, "current": "P09", "seen": 1, "gkFixAt": "x", "guideV": 1, "lang": "ca",
+    # un entrenador que va dir «Sí» als informes (des del 17/12/2026, sense cap tria no s'envia res ni surt la valoració)
+    a = {"v": 1, "team": "UE Sarrià", "cat": "Infantil Masculí", "durada": 30, "current": "P09", "seen": 1, "gkFixAt": "x", "guideV": 1, "lang": "ca", "diagErr": True, "diagUse": True,
          "roster": [{"d": d, "n": "Jugador %d" % d, "gk": d == 1} for d in (1, 3, 5, 7, 9, 11)],
          "index": {"P09": {"rival": "CH Avui", "n": 3, "upd": 1, "sc": [2, 1], "date": "2026-12-13", "comp": "Lliga Catalana", "jor": "9", "done": False, "tr": 0}}}
     a.update(x); return a

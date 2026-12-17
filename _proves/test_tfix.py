@@ -32,8 +32,10 @@ async def main():
         g = next(r for r in rows[1:] if r[h.index("Acció")] == "Gol"); per = next(r for r in rows[1:] if r[h.index("Acció")] == "Pèrdua")
         import datetime; hw = datetime.datetime.fromtimestamp(W0 / 1000).strftime("%H:%M:%S")
         print("CSV:")
-        ok(h[-3:] == ["Segon", "Hora real", "Destacada"] and h[:4] == ["Data", "Partit", "Part", "Minut"], "columnes: les d'abans al seu lloc i, al final, %s" % h[-3:])
-        ok(g[-3:] == ["75", hw, "★"] and per[-3:] == ["200", "", ""], "gol: %s · pèrdua sense hora real ni estrella: %s" % (g[-3:], per[-3:]))
+        # des del 17/12/2026 (auditoria 2·F20) hi ha una columna més al final, «Codi del partit»; les d'abans no es mouen
+        ok(h[17:20] == ["Segon", "Hora real", "Destacada"] and h[20:] == ["Codi del partit"] and h[:4] == ["Data", "Partit", "Part", "Minut"],
+           "columnes: les d'abans al seu lloc i, al final, %s" % h[-4:])
+        ok(g[17:21] == ["75", hw, "★", "P01"] and per[17:21] == ["200", "", "", "P01"], "gol: %s · pèrdua sense hora real ni estrella: %s" % (g[17:21], per[17:21]))
         await pg.evaluate("() => { const c = document.querySelector(\"#rep [data-act='rclose']\"); if (c) c.click(); }"); await pg.wait_for_timeout(200)
         # 2) correccions de textos: en català i en castellà, sense tocar la resta
         print("Correccions de textos:")
