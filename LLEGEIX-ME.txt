@@ -19,7 +19,8 @@ _proves/                    proves automàtiques (GitHub les passa soles; no sur
 3. Settings > Pages > Build and deployment > Source: GitHub Actions (sense triar cap plantilla).
    La web la publica el fitxer .github/workflows/proves.yml, i només si totes les proves surten bé.
 4. Quan acabin les proves (uns 30 minuts) tindràs l'adreça: https://NOM-USUARI.github.io/handpulse
-Per actualitzar-la: substitueix index.html i sw.js (sempre tots dos, amb el número nou). La versió nova
+Per actualitzar-la: substitueix index.html i sw.js (sempre tots dos, amb el número nou), i el
+manifest.webmanifest quan també canviï. La versió nova
 arriba a la web quan les proves acaben en verd; si alguna falla, la web es queda amb la versió d'abans.
 Cada aparell ho detecta sol: en obrir l'app s'actualitza directament si no hi ha cap partit començat
 i sense acabar (tampoc al descans, encara que el rellotge estigui aturat). Si n'hi ha, o si l'app ja
@@ -66,6 +67,11 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
   plantilla i l'assistència), sense tocar res. La finestra diu si l'última còpia s'ha comprovat.
 - Per passar-les a un altre aparell o a una versió nova: desa la còpia en un
   i importa-la a l'altre (Còpia de seguretat > tria el fitxer > Importa la còpia).
+- Un partit que t'envien (WhatsApp, Drive o correu): a Android, amb l'app instal·lada des de Chrome,
+  mantén premut el fitxer, toca «Comparteix» i tria HandPulse; el partit s'obre sol, en només lectura.
+  A l'iPhone, o si HandPulse no surt a la llista: Inici > Obre un partit compartit i tria el fitxer.
+  Després d'una versió que ho canvia, HandPulse pot trigar un o dos dies a sortir a la llista: Chrome
+  actualitza l'app instal·lada quan el mòbil es carrega amb wifi i l'app està tancada.
 - Tancar una temporada: abans d'esborrar-ne res, el fitxer de la temporada s'ha de comprovar;
   si no hi és tot, no es pot esborrar.
 - Un partit compta a la temporada quan s'acaba: amb «Fi partit» o quan el rellotge arriba al

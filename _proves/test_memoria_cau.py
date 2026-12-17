@@ -41,7 +41,9 @@ async def main():
     codi = "\n".join(l.split("//")[0] for l in sw.split("\n"))   # sense els comentaris
     print("1) El service worker no desa respostes opaques:")
     ok('"opaque"' not in codi and "isquad" not in codi and "ESCUTS" not in codi, "no hi ha cap camí que desi una resposta opaca ni els escuts de la federació")
-    ok(re.search(r'const CACHE = "handpulse-\d{8}-\d+"', sw) and "k !== CACHE)" in codi, "en activar-se, només es queda el magatzem d'aquesta versió (format «handpulse-AAAAMMDD-N»)")
+    # la safata de «Comparteix» (pas 8, 17/12/2026) no és de cap versió: es queda, perquè un partit rebut just abans d'actualitzar no es perdi
+    ok(re.search(r'const CACHE = "handpulse-\d{8}-\d+"', sw) and re.search(r"k !== CACHE( && k !== SHARE)?\)", codi) and ("k !== SHARE" not in codi or re.search(r'const SHARE = "hp-[a-z]+"', sw)),
+       "en activar-se, només es queda el magatzem d'aquesta versió (format «handpulse-AAAAMMDD-N») i, si n'hi ha, la safata de «Comparteix»")
     lk = re.search(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]+"([^>]*)>', html)
     ok(lk and 'crossorigin="anonymous"' in lk.group(1), "el full de les lletres es demana amb permís de lectura (es desa a la mida real)")
     async with async_playwright() as p:
