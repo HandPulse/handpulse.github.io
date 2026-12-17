@@ -48,6 +48,11 @@ Cada partit:
 - Al mòbil, la barra de baix té «Desfés», «Corregeix», «★» i «Més»; «Més» obre «Totes les accions»,
   «Per jugador» i «Informe». A la tauleta i l'ordinador hi són tots a la vista.
 - Per ajustar el rellotge (−1′, +1′, −10″, +10″), toca el rellotge: a tots els aparells és al seu menú.
+- El gest enrere del mòbil (o el botó enrere del navegador) tanca la finestra oberta, tanca l'informe,
+  torna un pas de l'acció que s'està apuntant i, des del partit, torna a l'inici. Només des de l'inici,
+  amb res obert, surt de l'app.
+- Amb teclat: en obrir una finestra, el focus hi entra i el tabulador no en surt; en tancar-la, torna al
+  botó que l'havia oberta.
 Al final de la prova:
 - Inici > Millores i errors. Hi van sols l'aparell, la versió i l'últim error, si n'hi ha hagut.
 Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta i si la pagarien.
