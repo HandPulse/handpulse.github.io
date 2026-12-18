@@ -1,7 +1,7 @@
 // HandPulse: funcionament sense connexió i partits rebuts des de «Comparteix» d'Android (versió 20261217).
 // En publicar una versió nova, canvia CACHE perquè els aparells la descarreguin. L'app també mira aquest número per saber si n'hi ha
 // una de nova (és un fitxer petit: així no ha de baixar l'index.html sencer). Format: «handpulse-AAAAMMDD-N» (data i número de versió).
-const CACHE = "handpulse-20261217-4";
+const CACHE = "handpulse-20261217-5";
 // Partits rebuts des de «Comparteix» d'Android (pas 8 de l'auditoria, 17/12/2026). Amb l'app instal·lada des de Chrome, HandPulse surt a
 // la llista «Comparteix» per als fitxers de partit (manifest.webmanifest: share_target). Android hi envia els fitxers per POST a
 // ./comparteix: es desen aquí, cada un amb l'hora a l'adreça, i s'obre l'app amb ?comparteix=1. L'app els llegeix i esborra el magatzem.

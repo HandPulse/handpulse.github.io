@@ -62,6 +62,12 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
 4. LES DADES
 - Es desen a l'aparell i no s'envien enlloc.
 - Desa una còpia de seguretat després de cada partit: Inici > Còpia de seguretat.
+- La còpia i els partits que comparteixes porten els noms dels jugadors: guarda-la en un lloc segur i
+  comparteix-los només amb l'equip (l'app ho recorda al costat de cada botó de compartir).
+- Còpia amb contrasenya (opcional): marca «Protegeix-la amb contrasenya» abans de desar-la o enviar-la
+  (també a «Tanca una temporada») i escriu-la dues vegades, de 8 caràcters o més. Sense la contrasenya, el
+  fitxer no es pot obrir ni llegir; si s'oblida, no es pot recuperar de cap manera. En comprovar-la o
+  importar-la, l'app la demana. La contrasenya no es desa enlloc; la casella sí que queda marcada.
 - Comprova-la: a la mateixa finestra, tria el fitxer desat i toca «Comprova la còpia». L'app el
   llegeix i el compara amb el que hi ha a l'aparell (cada partit amb totes les seves accions, la
   plantilla i l'assistència), sense tocar res. La finestra diu si l'última còpia s'ha comprovat.
