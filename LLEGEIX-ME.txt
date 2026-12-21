@@ -1,0 +1,203 @@
+HANDPULSE - VERSIÓ 20261216
+
+Estadística d'handbol en directe per a entrenadors: partits, entrenaments,
+assistència, fitxa del rival i dades de la lliga. Funciona sense connexió i
+desa les dades a cada aparell. No cal cap compte.
+
+Què hi ha en aquesta carpeta
+index.html                  l'aplicació
+manifest.webmanifest        nom, colors i icones per instal·lar-la
+sw.js                       funcionament sense connexió
+icon-192.png, icon-512.png  icones
+_proves/                    proves automàtiques (GitHub les passa soles; no surt a la web)
+.github/workflows/proves.yml  l'ordre perquè GitHub passi les proves i, si surten totes bé, publiqui la web
+
+
+1. PUBLICAR-LA (una sola vegada)
+1. Amb el compte de GitHub, crea un repositori públic que es digui "handpulse".
+2. Puja-hi tots els fitxers d'aquesta carpeta, tal com estan.
+3. Settings > Pages > Build and deployment > Source: GitHub Actions (sense triar cap plantilla).
+   La web la publica el fitxer .github/workflows/proves.yml, i només si totes les proves surten bé.
+4. Quan acabin les proves (uns 30 minuts) tindràs l'adreça: https://NOM-USUARI.github.io/handpulse
+Per actualitzar-la: substitueix index.html i sw.js (sempre tots dos, amb el número nou), i el
+manifest.webmanifest quan també canviï. La versió nova
+arriba a la web quan les proves acaben en verd; si alguna falla, la web es queda amb la versió d'abans.
+Cada aparell ho detecta sol: en obrir l'app s'actualitza directament si no hi ha cap partit començat
+i sense acabar (tampoc al descans, encara que el rellotge estigui aturat). Si n'hi ha, o si l'app ja
+estava oberta, mostra a l'inici «Hi ha una versió nova» amb el botó Actualitza.
+
+
+2. INSTAL·LAR-LA A CADA APARELL
+- Android (Chrome o Samsung Internet): obre l'adreça > menú > Instal·la l'aplicació
+  o Afegeix a la pantalla d'inici.
+- iPad i iPhone (Safari): obre l'adreça > Comparteix > Afegeix a la pantalla d'inici.
+  Obre-la sempre des de la icona: si es fa servir dins de Safari, Safari pot
+  esborrar-ne les dades si passen uns dies sense obrir-la.
+- Ordinador (Chrome o Edge): obre l'adreça > icona d'instal·lar de la barra d'adreces.
+Obre-la un cop amb connexió; a partir d'aquí funciona sense xarxa.
+
+
+3. PROVA AMB ELS ENTRENADORS DEL CLUB (2 o 3 jornades)
+Cada entrenador, el primer dia:
+- Per provar-la abans: a la benvinguda, «Prova-ho en un minut» (un partit d'exemple per apuntar
+  un gol, una correcció i una aturada). En sortir de l'exemple no en queda res.
+- Inici > Equip i categoria (nom, categoria i temporada).
+- Inici > Plantilla (dorsal, nom i porters).
+Cada partit:
+- Partit nou > tria la convocatòria (fins a 16) > Comença.
+- Apunta-ho tot; en acabar, desa la còpia de seguretat i obre l'informe.
+- Al mòbil, la barra de baix té «Desfés», «Corregeix», «★» i «Més»; «Més» obre «Totes les accions»,
+  «Per jugador» i «Informe». A la tauleta i l'ordinador hi són tots a la vista.
+- Per ajustar el rellotge (−1′, +1′, −10″, +10″), toca el rellotge: a tots els aparells és al seu menú.
+- El gest enrere del mòbil (o el botó enrere del navegador) tanca la finestra oberta, tanca l'informe,
+  torna un pas de l'acció que s'està apuntant i, des del partit, torna a l'inici. Només des de l'inici,
+  amb res obert, surt de l'app.
+- Amb teclat: en obrir una finestra, el focus hi entra i el tabulador no en surt; en tancar-la, torna al
+  botó que l'havia oberta.
+Al final de la prova:
+- Inici > Millores i errors. Hi van sols l'aparell, la versió i l'últim error, si n'hi ha hagut.
+Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta i si la pagarien.
+
+
+4. LES DADES
+- Es desen a l'aparell i no s'envien enlloc.
+- Desa una còpia de seguretat després de cada partit: Inici > Còpia de seguretat.
+- La còpia i els partits que comparteixes porten els noms dels jugadors: guarda-la en un lloc segur i
+  comparteix-los només amb l'equip (l'app ho recorda al costat de cada botó de compartir).
+- Còpia amb contrasenya (opcional): marca «Protegeix-la amb contrasenya» abans de desar-la o enviar-la
+  (també a «Tanca una temporada») i escriu-la dues vegades, de 8 caràcters o més. Sense la contrasenya, el
+  fitxer no es pot obrir ni llegir; si s'oblida, no es pot recuperar de cap manera. En comprovar-la o
+  importar-la, l'app la demana. La contrasenya no es desa enlloc; la casella sí que queda marcada.
+- Comprova-la: a la mateixa finestra, tria el fitxer desat i toca «Comprova la còpia». L'app el
+  llegeix i el compara amb el que hi ha a l'aparell (cada partit amb totes les seves accions, la
+  plantilla i l'assistència), sense tocar res. La finestra diu si l'última còpia s'ha comprovat.
+- Per passar-les a un altre aparell o a una versió nova: desa la còpia en un
+  i importa-la a l'altre (Còpia de seguretat > tria el fitxer > Importa la còpia).
+- Un partit que t'envien (WhatsApp, Drive o correu): a Android, amb l'app instal·lada des de Chrome,
+  mantén premut el fitxer, toca «Comparteix» i tria HandPulse; el partit s'obre sol, en només lectura.
+  A l'iPhone, o si HandPulse no surt a la llista: Inici > Obre un partit compartit i tria el fitxer.
+  Després d'una versió que ho canvia, HandPulse pot trigar un o dos dies a sortir a la llista: Chrome
+  actualitza l'app instal·lada quan el mòbil es carrega amb wifi i l'app està tancada.
+- Tancar una temporada: abans d'esborrar-ne res, el fitxer de la temporada s'ha de comprovar;
+  si no hi és tot, no es pot esborrar.
+- Un partit compta a la temporada quan s'acaba: amb «Fi partit» o quan el rellotge arriba al
+  final de la 2a part (igual que a la llista de partits). Si un partit d'un altre dia es queda
+  sense acabar, l'inici ho avisa i no compta fins que es tanca («Revisa'l»: continuar-lo o tancar-lo;
+  si era una prova, «Esborra'l»).
+  El partit d'exemple no compta mai a la temporada.
+- Si el navegador no pot desar, la barra de dalt ho avisa en vermell:
+  desa una còpia de seguretat de seguida.
+- Sense connexió, l'inici ho diu: l'app funciona igual i ho desa tot a l'aparell; les dades de la
+  federació i les actualitzacions arriben quan torna la connexió.
+- Els escuts i les fotos de la federació els guarda el navegador, no l'app (així l'app ocupa pocs MB).
+  Sense connexió, l'escut que el navegador no tingui surt amb les inicials en un cercle de color.
+- Per saber si hi ha una versió nova, l'app mira el número de sw.js (un fitxer molt petit): per això
+  a cada versió cal pujar sempre sw.js amb el número nou.
+- Si la plantilla de la federació arriba amb un partit en joc (també al descans), no es toca res
+  del partit: s'aplica quan el partit s'acaba.
+- La finestra de còpia de seguretat mostra quant ocupen les dades.
+- Si l'app s'obre en dues finestres o pestanyes alhora al mateix aparell, la que no s'ha fet
+  servir l'última s'atura («Aquesta finestra s'ha aturat») i ja no desa res, perquè no
+  s'esborri el que s'ha apuntat a l'altra. El botó «Torna a carregar» la posa al dia.
+- En recuperar una còpia o desar un partit compartit, el mateix partit s'actualitza i no es
+  duplica. Cada partit nou porta un identificador propi: dos partits el mateix dia contra el
+  mateix rival es conserven tots dos.
+- Dues versions del mateix partit (des del 16/12/2026): l'app les compara acció per acció. Si
+  la que arriba és la continuació de la que hi ha, es desa sola. Si cada una té alguna cosa
+  que l'altra no té (una acció corregida en un aparell, un gol que només és a l'altre...), es
+  guarden totes dues: la que hi havia continua comptant, la llista de partits diu «2 versions»
+  i una finestra les ensenya amb les diferències per triar quina es queda. El partit que
+  s'està apuntant no es toca mai. Després de recuperar una còpia surt un resum, amb
+  «Continua» si hi ha un partit sense acabar.
+- Les còpies i els partits d'abans amb la llista del rival en el format antic també s'obren.
+- Jugadors que ja no són a la plantilla: a l'informe d'un partit (també al PDF i al CSV) surten amb
+  el nom d'aquell dia, encara que ara un altre porti el seu dorsal, i sense fitxa. A la temporada,
+  les seves accions compten per al total de l'equip, però no se sumen a la fila de qui porta ara
+  el seu dorsal. Els que continuen a l'equip surten com sempre, amb el dorsal i el nom d'ara.
+- La comparació amb l'acta oficial fa servir els dorsals i els noms d'aquell dia, com l'acta.
+- «Excel (CSV)» a l'informe: totes les accions en un fitxer per a l'Excel. La columna Equip sempre
+  porta un nom (el de l'equip, el de la federació o «El nostre equip») i l'última columna, «Codi del
+  partit» (P01...), permet ajuntar fitxers de diversos partits o aparells.
+- Compartir un partit (per WhatsApp, correu...): el fitxer porta aquell partit, el nom i la
+  categoria de l'equip i només els jugadors i el cos tècnic que hi surten.
+- Abans d'obrir un partit compartit o una còpia, l'app en revisa totes les dades. Si en porta
+  alguna que HandPulse no fa mai (per exemple, text on hi ha d'anar un dorsal), no s'obre i surt
+  un avís: el fitxer pot estar malmès o manipulat. Els fitxers fets amb HandPulse s'obren com sempre.
+
+
+5. SI ALGUNA COSA FALLA
+- Si una part de la pantalla falla, la resta continua funcionant i les dades es mantenen.
+- L'error s'envia sol, si no s'ha desactivat (punt 6). També es pot explicar a Millores i errors.
+
+
+6. INFORMES AUTOMÀTICS
+Mentre duren les proves, l'app envia uns informes a un full de càlcul que només veu
+l'equip de HandPulse. Serveixen per arreglar errors i saber què cal millorar.
+La primera vegada que s'obre l'app, pregunta si es volen enviar (Sí o No). Mentre no es tria,
+no s'envia ni es guarda cap informe. Qui ja la feia servir sense haver triat mai veu la pregunta un
+sol cop, i fins que no respon no s'envia res; qui ja havia triat ho manté com ho tenia.
+Cada entrenador els pot canviar quan vulgui a Inici > Privacitat i diagnòstics,
+amb dos interruptors:
+- Informes d'errors: quan alguna cosa falla, quan l'app es bloqueja més de 8 segons
+  o quan la sessió anterior es va tallar amb la pantalla oberta. Porten la pantalla
+  on ha passat, el codi del partit (per exemple, P01) i els últims botons tocats,
+  amb dorsals i sense noms.
+- Estadístiques d'ús: l'alta de l'aparell, un sol cop; un cop al dia, el nom de
+  l'equip, la categoria i quants jugadors, partits i entrenaments hi ha; un cop per
+  setmana, quins botons i seccions es fan servir; i en acabar cada partit, la valoració
+  d'un sol toc (Bé, Regular o Malament, amb comentari opcional), una pregunta de millora
+  que va canviant i detalls concrets (segons per acció, desfets i correccions).
+  En acabar el partit, primer surten «Desa la còpia» i «Obre l'informe»; la valoració va a
+  sota i és opcional («Ara no» tanca la pantalla i no torna a sortir). Amb aquest interruptor
+  desactivat, o si encara no s'ha triat, no surt.
+Cada informe porta la versió, el nom de l'equip i la categoria, el sistema i el navegador
+de l'aparell i un número d'aparell triat a l'atzar, que no diu qui és. Mai s'hi envien
+els noms dels jugadors, les fotos, les accions dels partits ni els informes.
+Sense connexió, s'esperen a l'aparell i s'envien quan torna la connexió.
+El mateix error només s'envia un cop per hora. Els informes s'esborren al cap de 6 mesos.
+Com activar-ho (una sola vegada):
+- Executa el programa handpulse_formularis_google.gs (instruccions a dins).
+  Si vols els avisos en una altra adreça, escriu-la a CORREU, al principi del programa.
+- Crea els formularis «Millores i errors» i «Informes automàtics» i un full amb totes les respostes.
+- Arriba un correu per a cada error, penjada, valoració «Malament» i opinió escrita.
+- Envia la línia que surt al registre a qui et manté l'app, per posar-la a index.html.
+Ja està activat: els formularis són al compte handpulse.app@gmail.com.
+
+
+7. QUI LA FA SERVIR
+- L'accés és lliure: no cal cap codi ni cap registre.
+- Cada aparell envia un avís d'alta un sol cop i una fila d'ús al dia (equip, plantilla,
+  partits, entrenaments i si està instal·lada), sense noms de jugadors, si s'ha dit que sí
+  als informes i no s'han desactivat les estadístiques d'ús (punt 6).
+
+
+PER A QUI LA MANTINGUI
+- La versió és sempre la data de publicació (AAAAMMDD, per exemple 20261014), a VNUM,
+  al principi del codi d'index.html. Si un mateix dia se'n publica més d'una, la versió no canvia
+  i s'incrementa BUILD (intern, no es veu); el dia següent BUILD torna a 1.
+- Constants al principi del codi: FB_FORM i AUTO_FORM (on arriben les opinions i els informes).
+- Normalment només cal pujar index.html. Si canvien les icones o el manifest, puja'ls també
+  i canvia CACHE a sw.js.
+- La classificació, el calendari i la plantilla de la federació els llegeix el programa «lliga» de
+  Google (handpulse_lliga_google.gs, al compte handpulse.app@gmail.com). Si la federació no respon als
+  servidors de Google, el programa es posa en mode d'espera: envia un sol correu, no hi torna a provar
+  cada hora (només una prova curta cada matí) i torna sol quan la federació respon, amb un altre correu.
+  Mentrestant l'app diu a l'instant «La federació no respon ara mateix» amb el dia de les últimes dades
+  que fa servir, i durant 30 minuts no hi torna a preguntar. Entrar les dades a mà funciona igual.
+  Si es canvia el programa: Implementa > Gestiona les implementacions > editar > Versió: nova versió.
+
+
+4. PROVES AUTOMÀTIQUES
+Cada vegada que es puja un fitxer al repositori, GitHub obre l'app amb Chrome, servida com a la web,
+i passa les proves principals: el repàs general, les 74 regles de preguntes, els 6 idiomes, la guia,
+el detector d'incoherències, l'informe, el radar, editar partits, la pantalla i la base de dades.
+- El resultat surt a la pestanya «Actions» del repositori: verd si tot va bé, vermell si alguna falla.
+- Si alguna falla, GitHub envia un correu al compte del repositori, amb el detall de la prova.
+- Es poden tornar a passar a mà: Actions > Proves de HandPulse > Run workflow.
+- Les proves i la publicació tarden uns 30 minuts. Són gratuïtes en un repositori públic.
+- Des del 16/12/2026, la web només es publica si totes les proves surten bé (la feina «publica», després
+  de «proves»). Una versió amb una prova en vermell no arriba als equips.
+- Tornar a una versió anterior (de fa menys de 30 dies): Actions > l'execució verda d'aquella versió >
+  Re-run all jobs. Torna a passar les proves d'aquella versió i la publica; els aparells la detecten com
+  qualsevol versió nova.
+- La carpeta _proves i la configuració de GitHub no surten a la web publicada.
