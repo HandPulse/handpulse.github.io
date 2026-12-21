@@ -1,0 +1,54 @@
+# Proves automàtiques i publicació de HandPulse (auditoria conjunta, pas 3; auditoria 3, A2).
+# A cada pujada al repositori, GitHub obre l'app amb Chrome i passa totes les proves. Només si surten totes bé, publica la web nova.
+# Si alguna falla, la web es queda amb la versió d'abans i GitHub avisa per correu. Cal tenir Settings > Pages > Source: GitHub Actions.
+# Tornar a una versió anterior (de fa menys de 30 dies): Actions > l'execució verda d'aquella versió > Re-run all jobs.
+name: Proves de HandPulse
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: handpulse-publica
+  cancel-in-progress: false
+jobs:
+  proves:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Agafa els fitxers del repositori
+        uses: actions/checkout@v5
+      - name: Prepara Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Instal·la el navegador de proves
+        run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Passa les proves
+        run: python _proves/executa.py
+      - name: Prepara la web (només els fitxers del repositori, sense les proves)
+        run: |
+          mkdir -p "$RUNNER_TEMP/web"
+          git archive --format=tar HEAD -- . ':(exclude)_proves' ':(exclude).github' | tar -xf - -C "$RUNNER_TEMP/web"
+          ls -la "$RUNNER_TEMP/web"
+      - name: Desa la web per publicar-la
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/web
+  publica:
+    needs: proves
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publica.outputs.page_url }}
+    steps:
+      - name: Publica la web
+        id: publica
+        uses: actions/deploy-pages@v4
