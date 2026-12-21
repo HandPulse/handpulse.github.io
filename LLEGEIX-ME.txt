@@ -1,4 +1,4 @@
-HANDPULSE - VERSIÓ 20261216
+HANDPULSE - VERSIÓ 20261221
 
 Estadística d'handbol en directe per a entrenadors: partits, entrenaments,
 assistència, fitxa del rival i dades de la lliga. Funciona sense connexió i
@@ -49,6 +49,8 @@ Cada partit:
 - Al mòbil, la barra de baix té «Desfés», «Corregeix», «★» i «Més»; «Més» obre «Totes les accions»,
   «Per jugador» i «Informe». A la tauleta i l'ordinador hi són tots a la vista.
 - Per ajustar el rellotge (−1′, +1′, −10″, +10″), toca el rellotge: a tots els aparells és al seu menú.
+- Si poses el rellotge enrere per igualar-lo amb el marcador, el que s'havia apuntat més tard passa a l'hora
+  nova: així el comptador d'un 2′ no passa mai de 2:00. Si toques −1′ per error, +1′ ho deixa tot com era.
 - El gest enrere del mòbil (o el botó enrere del navegador) tanca la finestra oberta, tanca l'informe,
   torna un pas de l'acció que s'està apuntant i, des del partit, torna a l'inici. Només des de l'inici,
   amb res obert, surt de l'app.

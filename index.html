@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-RmxqvhcmFCF6Dri16yvL5x9VUg+dPs5h/qm9iaL0FwM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.isquad.es; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://resultadosbalonmano.isquad.es https://docs.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'sha256-veD7xP/0v/QxkDHxgsmziCYfwiS6lCdBC/WZeaQbUm0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.isquad.es; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://resultadosbalonmano.isquad.es https://docs.google.com https://www.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0F2033">
 <link rel="icon" href="icon-192.png">
@@ -2410,7 +2410,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     try { localStorage.setItem("peli-directe:prova", "1"); localStorage.removeItem("peli-directe:prova"); return true; }
     catch (e) { return false; }
   })();
-  var VNUM = "20261218", VERSIO = VNUM, BUILD = 1;   // VNUM: data de publicació (AAAAMMDD). BUILD: només puja si el mateix dia es publica més d'una vegada.
+  var VNUM = "20261221", VERSIO = VNUM, BUILD = 1;   // VNUM: data de publicació (AAAAMMDD). BUILD: només puja si el mateix dia es publica més d'una vegada.
   // MILLORES I ERRORS: on arriben les respostes. FB_WA = número de WhatsApp (amb prefix, p. ex. "34600000000"),
   // FB_MAIL = adreça de correu, FB_FORM = { url: ".../formResponse", fields: { who: "entry.1", imp: ..., err, miss, live, pay, dev } }
   // per enviar-les directament a un formulari de Google (totes queden en un full de càlcul). Si estan buits, es comparteixen o es copien.
@@ -3076,7 +3076,24 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     if (!m) return;
     m.clock.acc = clampPart(elapsed() + d);
     if (m.clock.start) m.clock.start = Date.now();
+    noFuture(m.clock.acc);
     saveMatch(); render();
+  }
+  // rellotge posat enrere (a l'hora del marcador): cap acció de la part no pot quedar més tard que el rellotge. Les que hi quedarien passen a
+  // l'hora nova, en el mateix ordre: així els 2 minuts d'una exclusió apuntada abans comencen quan es reprèn el joc (no 2:04 o 2:10) i els
+  // informes situen bé les accions que vénen després respecte a l'exclusió. Mentre el menú del rellotge és obert, se'n guarda l'hora d'abans:
+  // si després es torna endavant (un −1′ tocat per error i un +1′), cada acció torna a la seva hora, i el resultat és el del canvi net
+  var adjMoved = [];
+  function noFuture(now) {
+    var f = Math.floor(now * 10) / 10;
+    adjMoved.forEach(function (x) { if (x[0].p === m.part) x[0].t = Math.min(x[1], f); });
+    var mv = function (x) {
+      if (x.p !== m.part || x.t <= now) return;
+      if (!adjMoved.some(function (y) { return y[0] === x; })) adjMoved.push([x, x.t]);
+      x.t = f;
+    };
+    m.acts.forEach(mv);
+    ["dfs", "dfsN"].forEach(function (k) { (m[k] || []).forEach(mv); });
   }
   function endPart() {
     if (!m) return;
@@ -3223,7 +3240,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     if (!o && p.o && p.e === "N" && stOut(sanctionsO("N", p.o))) { toast(staffLabel("N", p.o) + " " + T("està desqualificat: no pot fer més accions.")); pending = null; render(); return; }
     if (!p.force) { var blk = sancBlock(p); if (blk) { sancBlk = { p: p, v: p.a, msg: blk.msg, alt: blk.alt }; modal = "sancio"; render(); return; } }
     if (!o) m.seq = (m.seq || 0) + 1;
-    var a = { i: o ? o.i : m.seq, t: o ? o.t : Math.round(elapsed() * 10) / 10, p: o ? o.p : m.part, e: p.e, d: p.d == null ? null : p.d, a: p.a,
+    var a = { i: o ? o.i : m.seq, t: o ? o.t : Math.floor(elapsed() * 10) / 10, p: o ? o.p : m.part, e: p.e, d: p.d == null ? null : p.d, a: p.a,
       z: shot && p.z ? p.z : null, k: p.a === "PER" ? p.k : null,
       g: (p.a === "G" || p.a === "A") && p.g != null ? p.g : null,
       s: SHOTS.indexOf(p.a) >= 0 && p.s != null ? p.s : null,   /* qui ha fet la passada del llançament; als informes, assistència només si és gol */
@@ -4564,8 +4581,8 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     var xa = xAll(r);
     if (xa.length) {
       // les creus són les exclusions; el compte enrere inclou també els 2 minuts de la vermella
-      var crosses = "\u2715".repeat(Math.min(r.xs.length, 3)), end = exclEnd(xa), left = end - elapsed();
-      if (left > 0) h += '<b class="x live" data-end="' + end + '" data-n="' + crosses + '">' + (crosses ? crosses + " " : "") + fmtLeft(left) + "</b>";
+      var crosses = "\u2715".repeat(Math.min(r.xs.length, 3)), end = exclEnd(xa), left = Math.min(end - elapsed(), 120 * xa.length);
+      if (left > 0) h += '<b class="x live" data-end="' + end + '" data-m="' + 120 * xa.length + '" data-n="' + crosses + '">' + (crosses ? crosses + " " : "") + fmtLeft(left) + "</b>";
       else if (crosses) h += '<b class="x">' + crosses + "</b>";
     }
     if (out) h += '<i class="rc"></i>';
@@ -4575,7 +4592,8 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
   function isDQ(e, d) { return d != null && isOut(sanctions(e, d)); }
   // exclòs ara mateix (els 2 minuts encara corren): no pot fer cap acció de joc, només rebre sancions
   var SANC_OK = ["TG", "2M", "TV", "TB"];
-  function suspLeft(e, d) { if (d == null || !m) return 0; var x = xAll(sanctions(e, d)); return x.length ? Math.max(0, exclEnd(x) - elapsed()) : 0; }
+  // el que queda dels 2 minuts (mai més de 2:00 per exclusió, encara que l'exclusió hagi quedat més tard que el rellotge)
+  function suspLeft(e, d) { if (d == null || !m) return 0; var x = xAll(sanctions(e, d)); return x.length ? Math.max(0, Math.min(exclEnd(x) - elapsed(), 120 * x.length)) : 0; }
   function suspMsg(d, e) { return (e === "R" ? T("El rival") + " " + d : d + (nameOf(d) ? " " + nameOf(d) : "")) + " " + T("està exclòs: no pot jugar fins d'aquí a") + " " + fmtLeft(suspLeft(e, d)) + "."; }
   function suspHint(d, e) { return (e === "R" ? T("El rival") + " " + d : d + (nameOf(d) ? " " + nameOf(d) : "")) + " " + T("està exclòs") + " (" + fmtLeft(suspLeft(e, d)) + "): " + T("només li pots posar sancions.") ; }
   function suspBlock(e, d, a) { return d != null && (!a || SANC_OK.indexOf(a) < 0) && suspLeft(e, d) > 0; }
@@ -4662,7 +4680,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
   }
   function kitNote() { if (!m || !m.kit) return "1a · 1a"; return T("nosaltres") + " " + (m.kit.N.j + 1) + "a · " + T("rival") + " " + (m.kit.R.j + 1) + "a"; }
   function playerBtn(p, e, act, sel) {
-    var sc = sanctions(e, p.d), xa = xAll(sc), left = xa.length ? exclEnd(xa) - elapsed() : 0, out = isOut(sc);
+    var sc = sanctions(e, p.d), xa = xAll(sc), left = xa.length ? Math.min(exclEnd(xa) - elapsed(), 120 * xa.length) : 0, out = isOut(sc);
     return '<button class="pl' + (e === "R" ? " riv" : "") + (p.gk ? " gk" : "") + (out ? " out" : "") + (left > 0 && !out ? " susp" : "") + (left > 0 && left <= 5 ? " blink" : "") +
       (sel ? " sel" : "") + '" data-act="' + act + '" data-v="' + esc(p.d) + '"' + (out ? ' disabled aria-disabled="true" title="' + T("Desqualificat") + '"' : "") + ">" +
       badges(e, p.d) + cntBadge(e, p.d) + (out ? '<span class="n">' + esc(p.d) + "</span>" : numHTML(e, p)) + '<span class="nm">' + (out ? T("Desqualificat") : esc(p.n)) + "</span></button>";
@@ -11669,7 +11687,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
       if (pending && pending.e === "R" && pending.a && suspBlock("R", pending.d, pending.a)) { toast(suspMsg(pending.d, "R")); pending.d = null; render(); return; }
       rivalPad = false; rivalKeys = false; advance();
     },
-    clockmenu: function () { if (m) { modal = "clock"; render(); } },
+    clockmenu: function () { if (m) { adjMoved = []; modal = "clock"; render(); } },
     trnew: function () {
       if (!app.roster.length) { modal = "roster"; render(); return; }
       sqDraft = null; sqTouched = false; modal = "trnew"; render();
@@ -11831,7 +11849,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
       pending = null; rivalPad = false;
       if (m.clock.start) { m.clock.acc = elapsed(); m.clock.start = null; keepAwake(false); }
       m.seq = (m.seq || 0) + 1;
-      m.acts.push({ w: Date.now(), i: m.seq, t: Math.round(elapsed() * 10) / 10, p: m.part, e: e, d: null, a: "TM", z: null, k: null, g: null, s: null,
+      m.acts.push({ w: Date.now(), i: m.seq, t: Math.floor(elapsed() * 10) / 10, p: m.part, e: e, d: null, a: "TM", z: null, k: null, g: null, s: null,
         gk: m.gk, rgk: m.rgk == null ? null : m.rgk, x: 1 });
       lastAdded = m.seq;
       if (!m.tr) { var tma = m.acts[m.acts.length - 1]; brief = { kind: "tm", p: m.part, t1: tma.t, i: tma.i, e: e, n: n + 1 }; modal = "brief"; }
@@ -12335,7 +12353,7 @@ try { if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform ==
     if (c) { c.textContent = fmtClock(now); c.setAttribute("aria-label", fmtClock(now) + " · " + T("Rellotge")); }
     if (c2) c2.textContent = fmtClock(now);
     Array.prototype.forEach.call(document.querySelectorAll(".sanc .x.live"), function (b) {
-      var left = parseFloat(b.getAttribute("data-end")) - now, n = b.getAttribute("data-n");
+      var left = Math.min(parseFloat(b.getAttribute("data-end")) - now, parseFloat(b.getAttribute("data-m")) || 1e9), n = b.getAttribute("data-n");
       var pl = b.closest ? b.closest(".pl") : null;
       if (n == null) n = "\u2715";
       if (left > 0) { b.textContent = (n ? n + " " : "") + fmtLeft(left); if (pl) pl.classList.toggle("blink", left <= 5); }
