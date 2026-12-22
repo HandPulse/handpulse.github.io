@@ -79,7 +79,8 @@ async def main():
             mal += 0 if ok3 else 1
             print("%s %s · fitxa del 7: gols per partit %s · rècords %s · fites %s · se surt %s px · la taula se surt %s px" % ("✓" if ok3 else "✗", nom, gp, [r[:45] for r in (pr or {}).get("recs", [])][:3], (pr or {}).get("fites"), (pr or {}).get("surt"), (pr or {}).get("taula")))
             if nom == "mòbil" and pr: await (await pg.query_selector("#rep .repcard.prog")).screenshot(path="/tmp/prog_mobil.png")
-            # 4) al PDF de l'informe hi ha el focus
+            # 4) al PDF de l'informe hi ha el focus (tornant a «Tot l'equip»: des del 22/12/2026, amb un jugador triat el PDF és la seva fitxa)
+            await pg.evaluate("() => { const s = document.getElementById('repjug'); s.value = ''; s.dispatchEvent(new Event('change', { bubbles: true })); }"); await pg.wait_for_timeout(300)
             pdf = await pg.evaluate("""() => new Promise(r => { const t = [...document.querySelectorAll(\"#rep [data-act='rtab']\")].find(x => x.getAttribute('data-v') === 'resum'); if (t) t.click();
               setTimeout(() => { const b = document.querySelector(\"#rep [data-act='print'], #rep [data-act='pdf'], [data-act='rprint']\"); if (b) b.click(); setTimeout(() => r([...document.querySelectorAll('section.pp')].map(x => x.innerHTML).join('').includes('focusl')), 900); }, 300); })""")
             mal += 0 if pdf else 1

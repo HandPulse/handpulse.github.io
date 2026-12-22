@@ -34,7 +34,7 @@ IDX = {mm["id"]: {"rival": mm["rival"], "n": len(mm["acts"]), "upd": 1, "sc": [G
 CREST = _png(40, 48, (190, 30, 45))
 def app_json(lang="ca", **kw):
     a = {"v": 1, "team": "UE Sarrià", "cat": "Infantil Masculí", "durada": 30, "current": None, "roster": ROSTER, "seen": 1, "gkFixAt": "x", "index": IDX, "guideV": 1, "lang": lang,
-         "crest": CREST, "crests": {"ch sant esteve": _png(32, 32, (20, 90, 160))}}
+         "crest": CREST, "crests": {"ch font clara": _png(32, 32, (20, 90, 160))}}
     a.update(kw); return a
 def init_script(lang="ca", extra="", **kw):
     return ("window.__hpTest = true; window.print = () => {}; " + extra + " if (!sessionStorage.getItem('ini')) { sessionStorage.setItem('ini', '1'); localStorage.setItem('peli-directe:app', " +
