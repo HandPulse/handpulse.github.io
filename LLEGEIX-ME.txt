@@ -1,4 +1,4 @@
-HANDPULSE - VERSIÓ 20261221
+HANDPULSE - VERSIÓ 20261222
 
 Estadística d'handbol en directe per a entrenadors: partits, entrenaments,
 assistència, fitxa del rival i dades de la lliga. Funciona sense connexió i
@@ -59,6 +59,12 @@ Cada partit:
 Al final de la prova:
 - Inici > Millores i errors. Hi van sols l'aparell, la versió i l'últim error, si n'hi ha hagut.
 Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta i si la pagarien.
+Pilot de validació (sis persones, la mateixa part d'un partit real, amb mòbil, tauleta o ordinador): s'obre
+  amb l'adreça de l'app acabada en ?pilot=1 (per exemple, https://handpulse.github.io/?pilot=1). Les dades del
+  pilot queden a part de les de debò. Cadascú tria el seu número (P1 a P3, Ràpid; P4 a P6, Complet), la part i
+  enganxa la llista dels jugadors: «Nosaltres» i, a sota, un per línia (dorsal, nom i cognoms, i «porter» si ho
+  és); després «Rival» i els seus. En acabar, «Acaba i desa el resultat» fa un fitxer per enviar per WhatsApp a
+  qui organitza el pilot («Desa el fitxer», a l'ordinador). Porta els noms dels jugadors. La guia és en PDF.
 
 
 4. LES DADES
@@ -117,9 +123,17 @@ Què volem saber: si s'apunta tot el partit, quin pas costa més, què hi falta 
   les seves accions compten per al total de l'equip, però no se sumen a la fila de qui porta ara
   el seu dorsal. Els que continuen a l'equip surten com sempre, amb el dorsal i el nom d'ara.
 - La comparació amb l'acta oficial fa servir els dorsals i els noms d'aquell dia, com l'acta.
-- «Excel (CSV)» a l'informe: totes les accions en un fitxer per a l'Excel. La columna Equip sempre
-  porta un nom (el de l'equip, el de la federació o «El nostre equip») i l'última columna, «Codi del
-  partit» (P01...), permet ajuntar fitxers de diversos partits o aparells.
+- «PDF» a l'informe: amb «Tot l'equip», l'informe de l'equip; amb un jugador triat (al desplegable de dalt
+  o tocant el seu nom a la taula), la fitxa d'aquell jugador, del partit, de la temporada o de l'entrenament.
+- «Comparteix» i «Excel (CSV)», amb un jugador triat, també són només d'aquell jugador. «Comparteix» envia la
+  seva fitxa en un missatge (als porters, amb les aturades) i l'Excel porta només les accions on surt. Per
+  enviar el partit sencer, tria «Tot l'equip» o toca «Comparteix el partit» al menú del partit.
+- «Excel (CSV)» a l'informe: les accions en un fitxer per a l'Excel. La columna Equip sempre
+  porta un nom (el de l'equip, el de la federació o «El nostre equip»; en un entrenament, el de l'equip de
+  cada acció) i la columna «Codi del partit» (P01...) permet ajuntar fitxers de diversos partits o aparells.
+  L'Excel d'un jugador en té una més, l'última, «Participació»: diu si l'acció és seva, si n'ha fet
+  l'assistència o la passada, o si era el porter. En un entrenament amb un exercici triat, només porta les
+  accions d'aquell exercici.
 - Compartir un partit (per WhatsApp, correu...): el fitxer porta aquell partit, el nom i la
   categoria de l'equip i només els jugadors i el cos tècnic que hi surten.
 - Abans d'obrir un partit compartit o una còpia, l'app en revisa totes les dades. Si en porta
