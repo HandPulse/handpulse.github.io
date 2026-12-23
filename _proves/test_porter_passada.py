@@ -1,8 +1,8 @@
 # El porter (des del 7/12/2026): la passada del contraatac (amb un sol toc) i el balanç del porter a tot arreu on surt
 # 1) Al nivell Complet, el gol de contraatac directe pregunta qui ha fet l'assistència (des del 8/12/2026, «Assistència del contraatac»,
 #    també a la 2a onada i al contragol); el botó «Passada del porter» la dona al porter.
-# 2) Balanç del porter = aturades − gols rebuts + el de jugador (la passada del contraatac, el camp a camp, els mals passes,
-#    el 2′ i la vermella hi compten). Surt a la taula dels porters, a la dels porters del rival, a les xifres clau del porter i a la fitxa.
+# 2) Balanç del porter: des del 23/12/2026, només l'atac (la passada del contraatac, el camp a camp, els mals passes, el 2′ i la vermella hi
+#    compten; les aturades i els gols rebuts, no; el detall, a test_balanc_porter.py). Surt a la taula dels porters, a la dels porters del rival, a les xifres clau del porter i a la fitxa.
 import os
 DIR = os.path.dirname(os.path.abspath(__file__))
 HP_URL = os.environ.get("HP_URL", "http://127.0.0.1:8765/index.html")   # l'app, servida per web com a GitHub Pages
@@ -27,10 +27,10 @@ ac(e="N", d=12, a="PER", k="MP")                       # mal passe: −1
 ac(e="N", d=12, a="2M")                                # exclusió de 2′: −1
 ac(e="N", d=12, a="TV")                                # vermella: −1
 ac(e="N", d=5, a="G", ty="CD", z="6C", g=4, s=79)      # passada del porter 79: +1 per al 79
-ac(e="R", d=6, a="G", ty="CD", z="6C", g=5, s=16)      # passada del porter del rival en un contraatac: +1 per al 16 (i gol rebut pel 12)
+ac(e="R", d=6, a="G", ty="CD", z="6C", g=5, s=16)      # passada del porter del rival en un contraatac: +1 per al 16 (i gol rebut pel 12, que no compta al balanç)
 M = {"id": "P01", "rival": "CH Prova", "date": "2026-12-06", "durada": 30, "part": 2, "clock": {"acc": 3600, "start": None}, "gk": 12, "rgk": 16, "rivals": [{"d": 16, "n": "Porter Rival", "gk": True}, {"d": 6, "n": "Rival Sis", "gk": False}], "acts": acts, "seq": i, "squad": [12, 79, 3, 5, 7, 9], "upd": 1}
 def APP(lang): return {"v": 1, "team": "UE Sarrià", "durada": 30, "current": None, "roster": ROSTER, "seen": 1, "gkFixAt": "x", "index": {"P01": {"rival": "CH Prova", "n": i, "upd": 1, "sc": [19, 29], "date": "2026-12-06", "done": True}}, "guideV": 1, "lang": lang}
-# 12: 56 aturades − 1 gol + passada + gol − fora − mal passe − 2′ − vermella = +53 · 79: −28 + 1 = −27 · 16: 15 − 18 + 1 = −2
+# 12: passada + gol − fora − mal passe − 2′ − vermella = −2 · 79: passada = +1 · 16: passada = +1 (les aturades i els gols rebuts no hi compten)
 TAULA = """() => { const out = {}; document.querySelectorAll('#rep .repcard').forEach(c => { const h = ((c.querySelector('h3') || {}).textContent || '').trim(); if (!/^(Porters|Porteros|Goalkeepers)/.test(h)) return;
   const rows = [...c.querySelectorAll('tr')], hd = [...rows[0].children].map(x => x.textContent.trim());
   rows.slice(1).forEach(tr => { const td = [...tr.children].map(x => x.textContent.trim()), key = tr.children[0].colSpan > 1 ? td[0] : td.slice(0, 2).join(' ').trim(); const o = {}; let j = 0;
@@ -91,23 +91,23 @@ async def main():
             print("informe (%s):" % lang)
             if lang == "ca":
                 P = lambda k: t.get("Porters|" + k, {})
-                ok([P("12 Porter Dotze").get(x) for x in ("Aturades", "Gols reb.", "Llanç. reb.", "% atur.", "Gols", "Llanç.", "Assist.", "Pèrd.", "2'", "Verm.", "Balanç")] == ["56", "1", "57", "98%", "1", "2", "1", "1", "1", "1", "+53"],
-                   "porter 12: aturades 56, gols rebuts 1, llançaments rebuts 57, camp a camp 1 de 2, passada 1, mal passe, 2′ i vermella → balanç +53 (%s)" % P("12 Porter Dotze"))
-                ok(P("79 Porter Setanta").get("Llanç. reb.") == "28" and P("79 Porter Setanta").get("Assist.") == "1" and P("79 Porter Setanta").get("Balanç") == "-27", "porter 79: 28 llançaments rebuts, la passada suma → −27 (%s)" % P("79 Porter Setanta").get("Balanç"))
-                ok(P("Total").get("Balanç") == "+26" and P("0 Porteria buida").get("Balanç", "") == "", "total +26 i la porteria buida sense balanç (%s)" % P("Total").get("Balanç"))
+                ok([P("12 Porter Dotze").get(x) for x in ("Aturades", "Gols reb.", "Llanç. reb.", "% atur.", "Gols", "Llanç.", "Assist.", "Pèrd.", "2'", "Verm.", "Balanç")] == ["56", "1", "57", "98%", "1", "2", "1", "1", "1", "1", "-2"],
+                   "porter 12: aturades 56, gols rebuts 1, llançaments rebuts 57, camp a camp 1 de 2, passada 1, mal passe, 2′ i vermella → balanç −2 (%s)" % P("12 Porter Dotze"))
+                ok(P("79 Porter Setanta").get("Llanç. reb.") == "28" and P("79 Porter Setanta").get("Assist.") == "1" and P("79 Porter Setanta").get("Balanç") == "+1", "porter 79: 28 llançaments rebuts, la passada suma → +1 (%s)" % P("79 Porter Setanta").get("Balanç"))
+                ok(P("Total").get("Balanç") == "-1" and P("0 Porteria buida").get("Balanç", "") == "", "total −1 i la porteria buida sense balanç (%s)" % P("Total").get("Balanç"))
                 R = t.get("Porters del rival|16 Porter Rival", {})
-                ok(R.get("Llanç. reb.") == "33" and R.get("Balanç") == "-2", "porter del rival 16: 33 llançaments rebuts, balanç −2 amb la seva passada (%s)" % R)
+                ok(R.get("Llanç. reb.") == "33" and R.get("Balanç en atac") == "+1", "porter del rival 16: 33 llançaments rebuts, balanç +1 amb la seva passada (%s)" % R)
                 kp = await pg.evaluate("() => [...document.querySelectorAll('#rep .kpis .kpi')].map(k => [k.querySelector('span').textContent, k.querySelector('b').textContent])")
-                ok(["balanç", "+26"] in [[x[0], x[1]] for x in kp], "xifres clau del porter (tots): balanç +26 (%s)" % [x for x in kp if x[0] == "balanç"])
+                ok(["balanç en atac", "-1"] in [[x[0], x[1]] for x in kp], "xifres clau del porter (tots): balanç en atac −1 (%s)" % [x for x in kp if "balanç" in x[0]])
                 await pg.evaluate("() => { const x = [...document.querySelectorAll(\"#rep [data-act='repgk']\")].find(e => e.getAttribute('data-v') === '12'); if (x) x.click(); }"); await pg.wait_for_timeout(400)
                 kp = await pg.evaluate("() => [...document.querySelectorAll('#rep .kpis .kpi')].map(k => [k.querySelector('span').textContent, k.querySelector('b').textContent])")
-                ok(["balanç", "+53"] in [[x[0], x[1]] for x in kp], "xifres clau del porter 12: balanç +53 (%s)" % [x for x in kp if x[0] == "balanç"])
+                ok(["balanç en atac", "-2"] in [[x[0], x[1]] for x in kp], "xifres clau del porter 12: balanç en atac −2 (%s)" % [x for x in kp if "balanç" in x[0]])
                 nota = await pg.evaluate("() => [...document.querySelectorAll('#rep .gkcmp .note')].map(x => x.textContent).join(' ')")
                 ok("contraatac que acaba en gol" in nota and "mals passes" in nota and "vermelles" in nota, "la nota explica què compta al balanç del porter")
                 # la fitxa del porter
                 await pg.evaluate("() => { const s = document.getElementById('repjug'); s.value = '12'; s.dispatchEvent(new Event('change', { bubbles: true })); }"); await pg.wait_for_timeout(600)
                 fx = await pg.evaluate("() => { const c = [...document.querySelectorAll('#rep .repcard')]; const kp = (h) => { const x = c.find(e => (e.querySelector('h3') || {}).textContent && e.querySelector('h3').textContent.indexOf(h) === 0); return x ? [...x.querySelectorAll('.pkpis > div')].map(d => [d.querySelector('span').textContent, d.querySelector('b').textContent]) : []; }; return { top: kp('12 '), gk: kp('Com a porter'), nota: ((c.find(e => (e.querySelector('h3') || {}).textContent === 'Com a porter') || {}).textContent || '') }; }")
-                ok(["Balanç", "+53"] in fx["top"], "fitxa del 12: el balanç és el del porter, +53 (%s)" % [x for x in fx["top"] if x[0] == "Balanç"])
+                ok(["Balanç", "-2"] in fx["top"], "fitxa del 12: el balanç és el del porter, −2 (%s)" % [x for x in fx["top"] if x[0] == "Balanç"])
                 ok(["Llançaments rebuts", "57"] in fx["gk"] and "contraatac que acaba en gol" in fx["nota"], "fitxa del 12, «Com a porter»: 57 llançaments rebuts i l'explicació del balanç (%s)" % fx["gk"])
             else:
                 hd = t.get("Goalkeepers|cap", [])

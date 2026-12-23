@@ -104,20 +104,20 @@ async def main():
 
         print("B) Els porters (el del rival també porta l'1)")
         await informe(pg, "P01", "1"); k = await pg.evaluate(kp); t = text(await envia(pg)); n, h, f, _ = await excel(pg)
-        ok(t.split("\n")[1:2] == ["Partit contra CH Prova (03/10): 1 aturada de 2 (50%), balanç 0."], "«Comparteix», amb les aturades: %s" % (t.replace("\n", " / ") or "res"))
+        ok(t.split("\n")[1:2] == ["Partit contra CH Prova (03/10): 1 aturada de 2 (50%), balanç en atac 0."], "«Comparteix», amb les aturades: %s" % (t.replace("\n", " / ") or "res"))
         ok([(x[7], x[4], x[12], x[21]) for x in f if len(x) > 21] == [("Gol", "CH Prova", "1", "Porter"), ("Aturada", "CH Prova", "1", "Porter"), ("Fora", "CH Prova", "1", "Porter")], "Excel: els 3 llançaments que ha tingut (%s)" % [(x[7], x[4]) for x in f])
         ok(paper(f, "Porter", "Aturada") == int(k.get("Aturades", -1)) and paper(f, "Porter", "Gol") == int(k.get("Gols rebuts", -1)), "els mateixos recomptes que la fitxa: %s aturades i %s gols rebuts" % (k.get("Aturades"), k.get("Gols rebuts")))
         await informe(pg, "P01", "12"); t = text(await envia(pg)); n, h, f, _ = await excel(pg)
         ok("1 aturada de 2 (50%)" in t and len(f) == 2, "l'altre porter, els seus 2 (%s)" % (t.replace("\n", " / ") or "res"))
         await informe(pg, "P02", "1"); t = text(await envia(pg))
-        ok("Partit contra BM Costa Nova (10/10): 2 aturades de 3 (67%), balanç +1." in t and "Temporada (2 partits): 3 aturades de 5 (60%), balanç +1." in t, "en un partit sense convocatòria, també (%s)" % (t.replace("\n", " / ") or "res"))
+        ok("Partit contra BM Costa Nova (10/10): 2 aturades de 3 (67%), balanç en atac 0." in t and "Temporada (2 partits): 3 aturades de 5 (60%), balanç en atac 0." in t, "en un partit sense convocatòria, també (%s)" % (t.replace("\n", " / ") or "res"))
 
         print("C) La temporada")
         await informe(pg, "TEMP", "7"); k = await pg.evaluate(kp); t = text(await envia(pg)); n, h, f, _ = await excel(pg)
         ok(t == "7 Pol Martí · UE Sarrià\nTemporada (2 partits): 2 gols en 3 llançaments (67%), 2 assistències, balanç +4.", "«Comparteix»: %s" % (t.replace("\n", " / ") or "res"))
         ok(n == "HandPulse_temporada_2026-27_7_Pol_Martí.csv" and len(f) == 9 + 2 and {x[20] for x in f} == {"P01", "P02"} and paper(f, "Llançament", "Gol") == int(k["Gols"]) == 2, "Excel: %s, %d accions dels 2 partits acabats" % (n or "cap", len(f)))
         await informe(pg, "TEMP", "1"); t = text(await envia(pg)); n, h, f, _ = await excel(pg)
-        ok("Temporada (2 partits): 3 aturades de 5 (60%), balanç +1." in t and paper(f, "Porter", "Aturada") == 3 and paper(f, "Porter", "Gol") == 2, "el porter: %s" % (t.replace("\n", " / ") or "res"))
+        ok("Temporada (2 partits): 3 aturades de 5 (60%), balanç en atac 0." in t and paper(f, "Porter", "Aturada") == 3 and paper(f, "Porter", "Gol") == 2, "el porter: %s" % (t.replace("\n", " / ") or "res"))
 
         print("D) Un partit en joc i un jugador sense cap acció")
         await informe(pg, "P03", "7"); t = text(await envia(pg)); n, h, f, _ = await excel(pg)
@@ -133,7 +133,7 @@ async def main():
         ok(n == "HandPulse_2026-10-06_entrenament_7_Pol_Martí.csv" and [(x[4], x[5], x[7], x[21]) for x in f if len(x) > 21] == [("Equip B", "7", "Gol", "Llançament"), ("Equip B", "7", "Aturada", "Llançament"), ("Equip B", "9", "Gol", "Assistència"), ("Equip B", "7", "Gol", "Llançament")]
            and paper(f, "Llançament", "Gol") == int(k["Gols"]), "Excel: les seves 4 accions, dels dos costats de la pista (%s)" % [(x[4], x[7]) for x in f])
         await pg.evaluate(SEL, ["repjug", "12"]); await pg.wait_for_timeout(300); k = await pg.evaluate(kp); t = text(await envia(pg)); n, h, f, _ = await excel(pg)
-        ok("Entrenament (06/10): 1 aturada de 3 (33%), balanç -1." in t and [(x[4], x[7], x[21]) for x in f if len(x) > 21] == [("Equip A", "Gol", "Porter"), ("Equip C", "Gol", "Porter"), ("Equip A", "Aturada", "Porter")] and k["Aturades"] == "1" and k["Gols rebuts"] == "2",
+        ok("Entrenament (06/10): 1 aturada de 3 (33%), balanç en atac 0." in t and [(x[4], x[7], x[21]) for x in f if len(x) > 21] == [("Equip A", "Gol", "Porter"), ("Equip C", "Gol", "Porter"), ("Equip A", "Aturada", "Porter")] and k["Aturades"] == "1" and k["Gols rebuts"] == "2",
            "el porter 12: %s · %s" % (t.replace("\n", " / ") or "res", [(x[4], x[7]) for x in f]))
         await pg.evaluate(SEL, ["repjug", "7"]); await pg.wait_for_timeout(300); await pg.evaluate(TAP, "#rep [data-act='repex'][data-v='1']"); await pg.wait_for_timeout(300); t = text(await envia(pg)); n, h, f, _ = await excel(pg)
         ok("Entrenament (06/10) · 2. Contraatac: 1 gol en 1 llançament (100%), 0 assistències, balanç +1." in t and n == "HandPulse_2026-10-06_entrenament_2_Contraatac_7_Pol_Martí.csv" and len(f) == 1, "amb un exercici triat, només el que hi ha fet (%s · %s)" % (t.replace("\n", " / ") or "res", n))
@@ -151,7 +151,7 @@ async def main():
 
         print("F) En un ordinador (sense «Comparteix» del sistema), la fitxa es copia; i en un altre idioma")
         ctx, pg = await obre(share=False, lang="es", viewport={"width": 1280, "height": 900}); await informe(pg, "P01", "1"); r = await envia(pg); n, h, f, _ = await excel(pg)
-        ok(len(r["cb"]) == 1 and "Partido contra CH Prova (03/10): 1 parada de 2 (50%), balance 0." in r["cb"][0] and not r["dl"] and "Ficha copiada" in r["toast"], "copiada per enganxar-la: %s" % ((r["cb"] or ["res"])[0].replace("\n", " / ")))
+        ok(len(r["cb"]) == 1 and "Partido contra CH Prova (03/10): 1 parada de 2 (50%), balance en ataque 0." in r["cb"][0] and not r["dl"] and "Ficha copiada" in r["toast"], "copiada per enganxar-la: %s" % ((r["cb"] or ["res"])[0].replace("\n", " / ")))
         ok(h[21:] == ["Participación"] and [x[21] for x in f if len(x) > 21] == ["Portero"] * 3, "l'Excel, també en castellà (%s)" % h[21:])
         await ctx.close()
 

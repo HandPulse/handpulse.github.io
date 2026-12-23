@@ -1,4 +1,4 @@
-HANDPULSE - VERSIÓ 20261222
+HANDPULSE - VERSIÓ 20261223
 
 Estadística d'handbol en directe per a entrenadors: partits, entrenaments,
 assistència, fitxa del rival i dades de la lliga. Funciona sense connexió i
@@ -15,7 +15,8 @@ _proves/                    proves automàtiques (GitHub les passa soles; no sur
 
 1. PUBLICAR-LA (una sola vegada)
 1. Amb el compte de GitHub, crea un repositori públic que es digui "handpulse".
-2. Puja-hi tots els fitxers d'aquesta carpeta, tal com estan.
+2. Puja-hi tots els fitxers d'aquesta carpeta, tal com estan. GitHub en deixa pujar 100 cada vegada: si n'hi ha
+   més, fes-ho en dues tandes.
 3. Settings > Pages > Build and deployment > Source: GitHub Actions (sense triar cap plantilla).
    La web la publica el fitxer .github/workflows/proves.yml, i només si totes les proves surten bé.
 4. Quan acabin les proves (uns 30 minuts) tindràs l'adreça: https://NOM-USUARI.github.io/handpulse
@@ -128,6 +129,8 @@ Pilot de validació (sis persones, la mateixa part d'un partit real, amb mòbil,
 - «Comparteix» i «Excel (CSV)», amb un jugador triat, també són només d'aquell jugador. «Comparteix» envia la
   seva fitxa en un missatge (als porters, amb les aturades) i l'Excel porta només les accions on surt. Per
   enviar el partit sencer, tria «Tot l'equip» o toca «Comparteix el partit» al menú del partit.
+- El balanç del porter només compta l'atac: suma gols, assistències i recuperacions, i resta llançaments fallats,
+  pèrdues, grogues, exclusions i vermelles. Les aturades i els gols rebuts surten a part, amb el % d'aturades.
 - «Excel (CSV)» a l'informe: les accions en un fitxer per a l'Excel. La columna Equip sempre
   porta un nom (el de l'equip, el de la federació o «El nostre equip»; en un entrenament, el de l'equip de
   cada acció) i la columna «Codi del partit» (P01...) permet ajuntar fitxers de diversos partits o aparells.
